@@ -14,6 +14,7 @@ Two small runs may share kaggle-t4x2 as one-run-per-GPU. Log GPU-hours used per 
 ## GPU-hours used this week
 | Week of | Run | GPU-h |
 |---|---|---|
+| 2026-12-14 | m0-bench-t4 (1 T4, 3 pushes, ~2 min wall each incl. 2 failed packaging attempts)  | ~0.05 |
 | 2026-12-14 | m0-smoke (2x T4, <1 min wall) | ~0.03 (upper bound; 2 GPUs x 1 min) |
 
 ## Rule

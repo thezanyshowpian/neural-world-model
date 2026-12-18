@@ -1,0 +1,32 @@
+{
+  "env": {
+    "torch": "2.10.0",
+    "device": "cpu",
+    "device_name": "arm",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.9",
+    "timestamp": "2026-12-18T12:27:01"
+  },
+  "iters": 100,
+  "warmup": 10,
+  "note": "batch 1; FPS = 1000/(n*median_ms) excludes sampler/pre/post overhead",
+  "results": [
+    {
+      "size": "xs",
+      "dtype": "fp32",
+      "params": 1115315,
+      "flops": 658085888,
+      "median_ms": 7.08956300150021,
+      "p90_ms": 7.447666997904889,
+      "mean_ms": 7.1534907998284325,
+      "min_ms": 6.629916999372654,
+      "n": 100,
+      "fps": {
+        "1": 141.0524174463774,
+        "2": 70.5262087231887,
+        "3": 47.017472482125804,
+        "4": 35.26310436159435
+      }
+    }
+  ]
+}

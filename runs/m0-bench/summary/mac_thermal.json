@@ -1,0 +1,67 @@
+{
+  "env": {
+    "torch": "2.10.0",
+    "device": "mps",
+    "device_name": "Apple MPS (arm)",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.9",
+    "timestamp": "2026-12-18T12:27:02"
+  },
+  "iters": 5,
+  "warmup": 5,
+  "note": "batch 1; FPS = 1000/(n*median_ms) excludes sampler/pre/post overhead",
+  "results": [
+    {
+      "size": "m",
+      "dtype": "fp32",
+      "params": 8674371,
+      "flops": 4195749888,
+      "median_ms": 23.12549999624025,
+      "p90_ms": 23.99087500089081,
+      "mean_ms": 23.239366998313926,
+      "min_ms": 22.46595899487147,
+      "n": 5,
+      "fps": {
+        "1": 43.242308281446036,
+        "2": 21.621154140723018,
+        "3": 14.414102760482011,
+        "4": 10.810577070361509
+      }
+    }
+  ],
+  "thermal": {
+    "size": "m",
+    "dtype": "fp32",
+    "seconds": 60.0,
+    "n": 1474,
+    "median_first10s_ms": 43.116332999488804,
+    "median_last10s_ms": 42.88358299527317,
+    "slowdown_ratio": 0.9946018135582544,
+    "per10s_median_ms": [
+      {
+        "t0": 0,
+        "median_ms": 43.116332999488804
+      },
+      {
+        "t0": 10,
+        "median_ms": 43.75362500286428
+      },
+      {
+        "t0": 20,
+        "median_ms": 43.34464600106003
+      },
+      {
+        "t0": 30,
+        "median_ms": 43.233917000179645
+      },
+      {
+        "t0": 40,
+        "median_ms": 35.80774999863934
+      },
+      {
+        "t0": 50,
+        "median_ms": 42.89572899870109
+      }
+    ]
+  }
+}

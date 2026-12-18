@@ -44,3 +44,8 @@ BLOCKED: ticket committed (project/tickets/p1/p1-001.md) but `p1-policy-coder` a
 ### 2026-12-18 · p1-data-lead · River Raid policy v2 (ticket p1-002, merged 3e2bff4)
 - scripted_v2 (pixel fuel reader exact vs RAM, MAE 2.26 vs quantisation floor 2.0): bridges mean 1.88 (v1 1.25, random 0.62), 6/8 eps >= 900 steps. Bridge criterion (>= 3) MISSED; survival criterion met.
 - Main failure: enemy collisions (30/32 deaths; 7/8 eps lose first life ~step 339 just after bridge 1); fuel-out never; depot refuel only 3 eps. River map is identical across seeds. Report: specs/policy-prototypes.md "River Raid retry (p1-002)"; evidence project/scratch/p1-002/.
+
+### 2026-12-18 · p3-runtime-lead · M0-4 placeholder speed benchmark (ticket p3-001, merged)
+- Harness src/runtime/bench/ (5 U-Net sizes 1.1-52.6 M params, 0.66-25 GFLOPs). Results + read-out in project/specs/runtime.md; raw in runs/m0-bench/.
+- Forward-only FPS upper bounds: M4 MPS fp32 reaches 15 FPS at 1 step up to xl (52M), at 2-4 steps only up to s (2.5M). T4: xl at 1-2 steps, m at 3, s at 4. T4 ~2x faster than M4 from ~9M params; tied below. No thermal throttling in 60 s on M4.
+- Caveats: small sizes launch-bound (flat ~10 ms); fp16 slower than fp32 on both (cause not investigated). GPU-h ~0.05.

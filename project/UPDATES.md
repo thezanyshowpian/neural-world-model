@@ -6,6 +6,10 @@ Format: `### YYYY-MM-DD HH:MM · <agent> · <task>` then 1-4 lines: result, key 
 
 ## Log
 
+### 2026-12-18 · research-scout (Tier 3, Haiku) · River Raid mechanics for scripted policy
+- Answer: fuel = RAM[55] (CPU 0xB7), player x = RAM[51], needle = yellow pixels ~rows 179-188, cols 93-100 (r=0.989 vs fuel). Env id is `ALE/Riverraid-v5` (not RiverRaid). The river-raid-disasm addresses are ZX Spectrum, not Atari. No published scripted ALE baseline found.
+- Brief: project/briefs/2026-12-18-riverraid-mechanics.md · scratch: project/scratch/scout-riverraid/
+
 ### 2026-12-18 · orchestrator · p1-001 verified, finalists policy columns filled
 - p1-data-lead spawned p1-policy-coder (nested spawn works); merged e880379. Report: specs/policy-prototypes.md.
 - Enduro scripted: night + fog reached (YES, clock-driven, also under random); episodes always 3328 steps, day 2 never reached. River Raid scripted: ~894 steps (~60 s), 1 bridge/episode (2 in 2/8) -> NOT several. Atlantis fire_rotation: ~1750 steps, lowest variety.
@@ -32,3 +36,7 @@ specs/game-finalists.md: none of River Raid / Enduro / Atlantis has a playable w
 
 ### 2026-12-18 · p1-data-lead · policy prototypes (ticket p1-001)
 BLOCKED: ticket committed (project/tickets/p1/p1-001.md) but `p1-policy-coder` agent type is not available in this session (Agent tool lists only leads, qa-coder, research-scout). No measurements yet.
+
+### 2026-12-18 · p1-data-lead · River Raid policy v2 (ticket p1-002, merged 3e2bff4)
+- scripted_v2 (pixel fuel reader exact vs RAM, MAE 2.26 vs quantisation floor 2.0): bridges mean 1.88 (v1 1.25, random 0.62), 6/8 eps >= 900 steps. Bridge criterion (>= 3) MISSED; survival criterion met.
+- Main failure: enemy collisions (30/32 deaths; 7/8 eps lose first life ~step 339 just after bridge 1); fuel-out never; depot refuel only 3 eps. River map is identical across seeds. Report: specs/policy-prototypes.md "River Raid retry (p1-002)"; evidence project/scratch/p1-002/.

@@ -14,6 +14,7 @@ Two small runs may share kaggle-t4x2 as one-run-per-GPU. Log GPU-hours used per 
 ## GPU-hours used this week
 | Week of | Run | GPU-h |
 |---|---|---|
+| 2026-12-14 | m0-smoke (2x T4, <1 min wall) | ~0.03 (upper bound; 2 GPUs x 1 min) |
 
 ## Rule
 One holder at a time per device unless stated above. Claim before launching, release when done.
@@ -27,3 +28,7 @@ Stale claims (holder finished or crashed) are released by the Orchestrator.
 ## Waiting
 | Agent | Job | Requested at |
 |---|---|---|
+
+## Kaggle notes
+- 2x T4 accelerator: `"machine_shape": "NvidiaTeslaT4"` in kernel-metadata.json (or `kaggle kernels push --accelerator NvidiaTeslaT4`).
+- m0-smoke (2026-12-18): both T4s visible; fp16 matmul 23.7 / 22.6 TFLOPS; torch 2.11.0+cu130. See runs/m0-smoke/notes.md.

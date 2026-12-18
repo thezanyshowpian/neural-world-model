@@ -6,6 +6,10 @@ Format: `### YYYY-MM-DD HH:MM · <agent> · <task>` then 1-4 lines: result, key 
 
 ## Log
 
+### 2026-12-18 · orchestrator · p1-002 verified, GAME_CHOICE.md written
+- River Raid retry (attempt 2/3) PARTIAL: re-ran scripted_v2 x8 myself, identical: bridges 2,2,1,2,3,1,1,3 (mean 1.88, target 3 missed); 6/8 eps >= 60 s (met); pixel fuel reader MAE 2.3 vs RAM. Deaths mostly ships after bridge 1. Tests 10 passed.
+- project/GAME_CHOICE.md: neutral Enduro vs River Raid comparison for the user's team (Atlantis as fallback).
+
 ### 2026-12-18 · research-scout (Tier 3, Haiku) · River Raid mechanics for scripted policy
 - Answer: fuel = RAM[55] (CPU 0xB7), player x = RAM[51], needle = yellow pixels ~rows 179-188, cols 93-100 (r=0.989 vs fuel). Env id is `ALE/Riverraid-v5` (not RiverRaid). The river-raid-disasm addresses are ZX Spectrum, not Atari. No published scripted ALE baseline found.
 - Brief: project/briefs/2026-12-18-riverraid-mechanics.md · scratch: project/scratch/scout-riverraid/

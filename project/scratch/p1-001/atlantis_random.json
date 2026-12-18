@@ -1,0 +1,90 @@
+{
+ "game": "atlantis",
+ "policy": "random",
+ "episodes": 8,
+ "max_steps": 5000,
+ "steps_mean": 1130.0,
+ "steps_min": 719,
+ "steps_max": 1709,
+ "sec_mean": 75.33333333333333,
+ "sec_min": 47.93333333333333,
+ "sec_max": 113.93333333333334,
+ "hit_cap": 0,
+ "score_mean": 14712.5,
+ "score_min": 6200.0,
+ "score_max": 24500.0,
+ "ph16_per_ep_mean": 340.375,
+ "ph16_union": 1869,
+ "ah8_per_ep_mean": 4.875,
+ "ah8_union": 7,
+ "action_entropy_norm": 0.9998880054233703,
+ "actions_used": 4,
+ "n_actions": 4,
+ "per_episode": [
+  {
+   "seed": 0,
+   "steps": 1333,
+   "score": 18500.0,
+   "ended": "terminated",
+   "n_ph16": 382,
+   "n_ah8": 5
+  },
+  {
+   "seed": 1,
+   "steps": 945,
+   "score": 11500.0,
+   "ended": "terminated",
+   "n_ph16": 302,
+   "n_ah8": 5
+  },
+  {
+   "seed": 2,
+   "steps": 973,
+   "score": 6200.0,
+   "ended": "terminated",
+   "n_ph16": 308,
+   "n_ah8": 4
+  },
+  {
+   "seed": 3,
+   "steps": 795,
+   "score": 10600.0,
+   "ended": "terminated",
+   "n_ph16": 256,
+   "n_ah8": 4
+  },
+  {
+   "seed": 4,
+   "steps": 1709,
+   "score": 24500.0,
+   "ended": "terminated",
+   "n_ph16": 448,
+   "n_ah8": 5
+  },
+  {
+   "seed": 5,
+   "steps": 1233,
+   "score": 17700.0,
+   "ended": "terminated",
+   "n_ph16": 382,
+   "n_ah8": 5
+  },
+  {
+   "seed": 6,
+   "steps": 719,
+   "score": 7200.0,
+   "ended": "terminated",
+   "n_ph16": 278,
+   "n_ah8": 5
+  },
+  {
+   "seed": 7,
+   "steps": 1333,
+   "score": 21500.0,
+   "ended": "terminated",
+   "n_ph16": 367,
+   "n_ah8": 6
+  }
+ ],
+ "wall_s": 1.1480929851531982
+}

@@ -86,11 +86,12 @@ class RiverRaidV2(Policy):
     def __init__(self, hw: int = 5, dead: int = 3, lam: float = 1.0, centre_w: float = 0.5,
                  look: int = 80, refuel_thr: float = 170.0, depot_w: float = 3.0, speed: int = 0,
                  slow_d: int = 0, fast_d: int = 10**6, hw_near: int = 10, near_rows: int = 30,
-                 path_min: int = 10):
+                 path_min: int = 30, depot_slow: int = 0):
         self.hw, self.dead, self.lam, self.centre_w = hw, dead, lam, centre_w
         self.look, self.refuel_thr, self.depot_w, self.speed = look, refuel_thr, depot_w, speed
         self.slow_d, self.fast_d = slow_d, fast_d
         self.hw_near, self.near_rows, self.path_min = hw_near, near_rows, path_min
+        self.depot_slow = depot_slow
         self.reset(0)
 
     def reset(self, seed: int = 0) -> None:
@@ -177,6 +178,9 @@ class RiverRaidV2(Policy):
             fire = False
         self.dbg = (tgt, int(win[min(max(jxi, 0), 159)]), bool(want_fuel), None if dcols is None else tuple(int(v) for v in dcols), round(c, 1))
         spd = self.speed
+        if (self.depot_slow and want_fuel and dcols is not None and dcols[1] < jtop
+                and jtop - dcols[1] < self.depot_slow and abs((dcols[2] + dcols[3]) / 2 - jx) > 5):
+            spd = -1                                     # slow the scroll to have time to get over the depot
         if win[min(max(jxi, 0), 159)] < self.slow_d:
             spd = -1
         elif win[min(max(jxi, 0), 159)] >= self.fast_d:

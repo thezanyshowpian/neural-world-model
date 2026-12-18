@@ -4,7 +4,7 @@
 - [ ] Game: shortlist from P1 + Scout, final pick by the user
 - [x] Hardware: train on Kaggle 2x T4, demo on MacBook Air M4 24 GB (see GPU_QUEUE.md)
 - [ ] Deadline (sets milestone dates and sweep size)
-- [ ] Interactive speed target (default: 15+ FPS on the demo machine)
+- [ ] Interactive speed target: 15 FPS (= native game speed at frameskip 4). Demo is a recorded video and possibly remote access; each may use whichever hardware looks best (T4 or M4). Target hardware to be fixed after the M0 speed benchmark (Mac M4 vs Kaggle T4).
 
 ## Milestones
 | # | Milestone | Main owner | Acceptance criteria | Target date |

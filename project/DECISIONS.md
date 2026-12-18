@@ -12,3 +12,5 @@ Format: date · decision · why · who
 - 2026-12-18 · Added `explainer` agent (Sonnet, medium): plain-language step summaries for the user; deeper explanations on the keyword DEEP · user request · user + CEO
 - 2026-12-18 · Game: Enduro and River Raid both kept open; River Raid gets a second policy attempt; decision via project/GAME_CHOICE.md with the user's teammates · user
 - 2026-12-18 · River Raid policy attempt 3 held until the team picks a game (current v2: 1.88 bridges/run, 6/8 runs >= 60 s) · avoid spending effort on a game that may not be chosen · user
+- 2026-12-18 · Demo format: recorded video at most, maybe remote access; they may run on different hardware, whichever looks better. Visual quality matters most · user
+- 2026-12-18 · Run placeholder-network speed benchmarks on both Mac M4 (MPS) and Kaggle T4 before fixing the FPS target hardware and model-size range · user + CEO

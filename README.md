@@ -7,5 +7,9 @@ goal is to stay coherent for a full minute of play while keeping the model as sm
 
 - [DECISIONS.md](DECISIONS.md): what we have decided and why
 - [research/](research/): everything we have found so far (game choice, policies, speed benchmarks)
+- [src/](src/) and [tests/](tests/): the code (gameplay policies, speed benchmarks; model to come)
+
+Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then
+`.venv/bin/python -m pytest tests`.
 
 Candidate games: Enduro and River Raid (see research/game-choice.md).

@@ -1,0 +1,21 @@
+# Heavy artifacts stay out of git (only small metadata/README files are tracked)
+data/**
+!data/.gitkeep
+!data/README.md
+models/**
+!models/.gitkeep
+runs/**
+!runs/.gitkeep
+!runs/*/notes.md
+eval/**/*.mp4
+eval/**/*.gif
+demo/**/*.mp4
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.claude/settings.local.json
+.claude/worktrees/
+project/scratch/**/*.npy
+project/scratch/**/*.png
+project/scratch/**/*.mp4

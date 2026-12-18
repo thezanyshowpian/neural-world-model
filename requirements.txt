@@ -1,0 +1,6 @@
+# Minimal pinned deps for the runtime benchmarks. Install: see src/runtime/bench/README.md
+# Mac (M4, MPS): torch 2.16.0 from PyPI (Python 3.13 .venv).
+# Kaggle T4: torch is preinstalled (2.11.0+cu130 at M0); do NOT pip install there, so Mac/T4 differ in torch version.
+torch==2.16.0
+numpy==2.5.5
+pytest==9.2.0

@@ -23,14 +23,18 @@ Toggles (applied in a fixed order, so '+' order does not matter):
   compile_ro       torch.compile(model, mode="reduce-overhead")      (CUDA)
   compile_ma       torch.compile(model, mode="max-autotune")         (CUDA; slow compile, time in notes)
   cudagraph        manual torch.cuda.CUDAGraph capture, static inputs, replay (CUDA; fn copies inputs in)
+Env VARIANTS_COMPILE_TIMEOUT_S=N caps the first (compiling) call of compile_* variants (POSIX main thread).
 Process-global flags (cudnn.benchmark, matmul precision) are reset on every build() so variants do not leak.
 Standalone: torch + stdlib + unet.py (flat import fallback like bench/run.py).
 """
 from __future__ import annotations
 
+import contextlib
 import math
 import os
+import signal
 import sys
+import threading
 import time
 import types
 from dataclasses import dataclass, field
@@ -75,22 +79,25 @@ class Built:
         return x, ctx, act, sig
 
 
-# name -> (description, devices it can run on)
 _ALL = ("cpu", "mps", "cuda")
+# name -> one-line description (contract from the stub; harness may print/join these)
 VARIANTS = {
-    "eager": ("plain eager forward (the M0-4 baseline)", _ALL),
-    "channels_last": ("model + inputs in NHWC memory format", _ALL),
-    "autocast": ("fp32 model under torch.autocast(fp16); dtype must be fp32", ("mps", "cuda", "cpu")),
-    "tf32": ("TF32 matmul/cudnn (Ampere+; no effect on T4)", ("cuda",)),
-    "merged_ada": ("fuse all AdaGroupNorm scale/shift Linears into one Linear", _ALL),
-    "gn_fp32": ("fp16 only: GroupNorm in fp32 islands", _ALL),
-    "attn_manual": ("manual softmax attention instead of F.scaled_dot_product_attention", _ALL),
-    "cudnn_benchmark": ("cudnn.benchmark=True", ("cuda",)),
-    "compile_default": ("torch.compile default mode", ("cuda", "mps")),
-    "compile_ro": ("torch.compile mode=reduce-overhead", ("cuda",)),
-    "compile_ma": ("torch.compile mode=max-autotune", ("cuda",)),
-    "cudagraph": ("manual CUDAGraph capture + replay", ("cuda",)),
+    "eager": "plain eager forward (the M0-4 baseline)",
+    "channels_last": "model + inputs in NHWC memory format",
+    "autocast": "fp32 model under torch.autocast(fp16); dtype must be fp32",
+    "tf32": "TF32 matmul/cudnn (Ampere+; no effect on T4)",
+    "merged_ada": "fuse all AdaGroupNorm scale/shift Linears into one Linear",
+    "gn_fp32": "fp16 only: GroupNorm in fp32 islands",
+    "attn_manual": "manual softmax attention instead of F.scaled_dot_product_attention",
+    "cudnn_benchmark": "cudnn.benchmark=True",
+    "compile_default": "torch.compile default mode",
+    "compile_ro": "torch.compile mode=reduce-overhead",
+    "compile_ma": "torch.compile mode=max-autotune",
+    "cudagraph": "manual CUDAGraph capture + replay",
 }
+SUPPORTED_DEVICES = {k: _ALL for k in VARIANTS}
+SUPPORTED_DEVICES.update({"tf32": ("cuda",), "cudnn_benchmark": ("cuda",), "compile_default": ("cuda", "mps"),
+                          "compile_ro": ("cuda",), "compile_ma": ("cuda",), "cudagraph": ("cuda",)})
 
 DTYPES = {"fp32": torch.float32, "fp16": torch.float16}
 _COMPILE = {"compile_default": None, "compile_ro": "reduce-overhead", "compile_ma": "max-autotune"}
@@ -181,6 +188,26 @@ def _reset_globals(toggles, device):
         torch.backends.cudnn.allow_tf32 = tf
 
 
+@contextlib.contextmanager
+def _time_limit(seconds: float):
+    """Raise VariantUnavailable if the block runs longer than `seconds` (0 = no cap). POSIX main thread only;
+    otherwise silently uncapped. Used to cap compile time (env VARIANTS_COMPILE_TIMEOUT_S)."""
+    if not seconds or not hasattr(signal, "SIGALRM") or threading.current_thread() is not threading.main_thread():
+        yield
+        return
+
+    def handler(signum, frame):
+        raise VariantUnavailable("compile exceeded %ss (VARIANTS_COMPILE_TIMEOUT_S)" % seconds)
+
+    old = signal.signal(signal.SIGALRM, handler)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
 def _sync(device):
     if device == "cuda":
         torch.cuda.synchronize()
@@ -194,7 +221,7 @@ def build(size: str, device: str, dtype: str = "fp32", variant: str = "eager") -
         raise VariantUnavailable("unknown dtype %r" % dtype)
     dt = DTYPES[dtype]
     for t in toggles:
-        if device not in VARIANTS[t][1]:
+        if device not in SUPPORTED_DEVICES[t]:
             raise VariantUnavailable("%s not supported on %s" % (t, device))
     if device == "cuda" and not torch.cuda.is_available():
         raise VariantUnavailable("cuda not available")
@@ -232,6 +259,9 @@ def build(size: str, device: str, dtype: str = "fp32", variant: str = "eager") -
 
     ctoggle = next((t for t in toggles if t in _COMPILE), None)
     if ctoggle:
+        # per-code-object recompile limit (8) would silently fall back to eager in a long sweep
+        torch._dynamo.reset()
+        notes["backend"] = "inductor"
         mode = _COMPILE[ctoggle]
         run_model = torch.compile(run_model, mode=mode) if mode else torch.compile(run_model)
 
@@ -241,9 +271,11 @@ def build(size: str, device: str, dtype: str = "fp32", variant: str = "eager") -
     def guarded_first_call(fn):
         t0 = time.perf_counter()
         try:
-            with torch.inference_mode():
+            with _time_limit(float(os.environ.get("VARIANTS_COMPILE_TIMEOUT_S", "0"))), torch.inference_mode():
                 out = fn(*ex)
             _sync(device)
+        except VariantUnavailable:
+            raise
         except Exception as e:  # compile/backend failure on this device: report as skipped, not crash
             raise VariantUnavailable("%s failed on %s: %s: %s" % (variant, device, type(e).__name__, str(e)[:300]))
         notes["first_call_s"] = time.perf_counter() - t0

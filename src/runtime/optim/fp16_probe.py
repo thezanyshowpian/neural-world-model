@@ -43,7 +43,11 @@ def sync(device):
         torch.mps.synchronize()
 
 
-def bench(fn, device, iters=100, warmup=15):
+WARMUP = 15
+
+
+def bench(fn, device, iters=100, warmup=None):
+    warmup = WARMUP if warmup is None else warmup
     for _ in range(warmup):
         fn()
     sync(device)
@@ -308,9 +312,12 @@ def main(argv=None):
     ap.add_argument("--device", default="mps")
     ap.add_argument("--sizes", nargs="+", default=["s", "m"])
     ap.add_argument("--iters", type=int, default=60)
+    ap.add_argument("--warmup", type=int, default=15)
     ap.add_argument("--only", nargs="*", default=None, help="subset of: ops ablate modes profile casts fallback")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    global WARMUP
+    WARMUP = a.warmup
     want = lambda k: a.only is None or k in a.only
     res = {"torch": torch.__version__, "device": a.device, "sizes": {}}
     for size in a.sizes:

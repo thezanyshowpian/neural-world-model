@@ -77,3 +77,11 @@ Everything: `PY=.venv/bin/python project/scratch/p1-001/reproduce.sh` (about 1 m
 .venv/bin/python -m pytest tests/data/test_policy_prototypes.py
 ```
 Policies: `random`, `random_persist`, `scripted`, `scripted_fuel`, `scripted_fast` (River Raid), `fire_rotation` (Atlantis).
+
+## River Raid retry (p1-002)
+Policy `scripted_v2` = `RiverRaidV2` (src/p1/policies/riverraid_v2.py). act() uses pixels only; RAM[55] is used only for validation/metrics in run.py (and once in calibrate_fuel.py).
+- **Fuel reader** `read_fuel(obs)`: yellow needle (252,252,84), rows 179-188, cols 66-105; the black E/half/F glyphs hide parts of it, so a column needs >= 2 yellow pixels. Exact map fuel = 8*left_col - 540.5 (col c covers RAM 8*(c-68)..8*(c-68)+7, verified for RAM 0..255 by setting RAM in calibrate_fuel.py). MAE vs RAM[55] over all eval steps = 2.26 (quantisation floor 2.0), bias per RAM bin within -1.3..+0.1.
+- **Logic**: per-column clearance above the nose (water, own missile, gray bridge rows and, when fuel < refuel_thr, the depot pixels count as free), steering target = max clearance + closeness + river-run centre, a sideways-path check, and a reachability DP (40 steps, 4 rows/step scroll, jet 1 px/step with margin) that vetoes moves with no survivable path. Always fires except when flying over a depot while fuel is low. Facts measured: scroll 4 rows/agent step (UP up to 8, DOWN 0-2), missile 8 rows/step, sideways ~1.75 px/step, map is the same every game (seeds only change sticky actions).
+- **Tuning**: random search (project/scratch/p1-002/tune_random.py, logs tuning_log_round1.jsonl and tuning_log.jsonl) on seeds 100-105, top configs re-checked on 106-113; eval seeds 0-7 never used. Caveat: the map is identical for all seeds, so tuning seeds are not independent layouts. Early manual sweeps were not logged.
+- **Eval (seeds 0-7, cap 5000)**: see project/scratch/p1-002/report_tables.txt. Bridges/ep random 0.62, v1 1.25, v2 1.88 (2,2,1,2,3,1,1,3); episodes >= 900 steps: 0/8, 4/8, 6/8. All episodes end by losing all 4 lives (30 of 32 v2 deaths are enemy collisions, 2 bank, 0 fuel-out). 7 of 8 episodes lose the first life at step ~339 at the same spot after bridge 1.
+- **Criteria**: mean bridges >= 3 NOT met (1.88); >= 5/8 survive 900 steps met (6/8); reader error reported. Depot refuelling works rarely (refuels/ep 0,0,0,3,2,0,0,2).

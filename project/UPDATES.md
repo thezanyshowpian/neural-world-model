@@ -49,3 +49,6 @@ BLOCKED: ticket committed (project/tickets/p1/p1-001.md) but `p1-policy-coder` a
 - Harness src/runtime/bench/ (5 U-Net sizes 1.1-52.6 M params, 0.66-25 GFLOPs). Results + read-out in project/specs/runtime.md; raw in runs/m0-bench/.
 - Forward-only FPS upper bounds: M4 MPS fp32 reaches 15 FPS at 1 step up to xl (52M), at 2-4 steps only up to s (2.5M). T4: xl at 1-2 steps, m at 3, s at 4. T4 ~2x faster than M4 from ~9M params; tied below. No thermal throttling in 60 s on M4.
 - Caveats: small sizes launch-bound (flat ~10 ms); fp16 slower than fp32 on both (cause not investigated). GPU-h ~0.05.
+
+### 2026-12-18 · Orchestrator · M0-4 speed benchmark verified
+Placeholder U-Nets (1.1M-52.6M params), batch 1, forward only. Largest size at 15 FPS — M4 MPS: 1 step xl, 2-4 steps s (2.5M). T4: 1-2 steps xl, 3 steps m (8.7M), 4 steps s. T4/M4 ratio ~1.0 up to 2.5M params, ~2x from 9M up. No M4 throttling over 60 s. Small sizes are launch-bound; fp16 slower than fp32 on both (unexplained). Verified by re-running MPS (within 3%) and reading T4 raw CSV. Table: project/specs/runtime.md.

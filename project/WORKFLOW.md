@@ -11,6 +11,7 @@
 | 2b | P3: `p3-optim-coder`, `p3-player-coder`, `p3-bench-coder` | Sonnet, medium | p3-runtime-lead | nothing |
 | 2b | P4: `p4-metrics-coder`, `p4-harness-coder`, `p4-analyst` | Sonnet, medium | p4-eval-lead | nothing |
 | 2 | `qa-coder` (shared) | Sonnet, medium | Orchestrator | nothing |
+| - | `explainer` (the user's teacher; read-only except project/explainer/) | Sonnet, medium | Orchestrator after each step; CEO on the user's request | nothing |
 | 3 | `research-scout` (web research + small local tests) | Haiku, medium | Orchestrator | nothing |
 | 2 | Temporary Specialists `temp-*` | Sonnet, medium (default) | Orchestrator, after CEO approval | nothing |
 
@@ -39,6 +40,12 @@ spawn Coders; see escalations/2026-12-18-coder-spawn-blocked.md), a Lead spawnin
 - Small tests (CPU, ~5 min, throwaway, under project/scratch/) may be run by Research Scouts.
   Bigger tests (policies, multi-file code, long or GPU runs) are Coder work, assigned through
   the pillar Lead.
+
+## 2c. Explainer
+After each finished step (a pillar task accepted or a milestone step), the Orchestrator
+dispatches `explainer` with the step name; it appends a plain-language summary to
+project/explainer/SUMMARIES.md. When the user writes DEEP about a topic, the CEO session runs
+the explainer in DEEP mode (project/explainer/deep/).
 
 ## 3. Concurrency caps
 Global: 6 agents working at once (platform-enforced). P1: 2 Coders. P2: 3 Coders + Runner.

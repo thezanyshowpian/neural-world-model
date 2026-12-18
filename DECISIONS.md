@@ -1,0 +1,11 @@
+# Decisions
+
+Project decisions so far (date · decision · why · who).
+
+- 2026-12-18 · Hardware: train/eval on Kaggle 2x T4 (fp16, ~30 GPU-h/week, 12 h per run), demo on MacBook Air M4 24 GB via MPS · the user's available compute; the Mac is the real-time target · team
+- 2026-12-18 · Deadline left open for now · team
+- 2026-12-18 · Game: Enduro and River Raid both kept open; River Raid gets a second policy attempt; decision via research/game-choice.md with the user's teammates · team
+- 2026-12-18 · River Raid policy attempt 3 held until the team picks a game (current v2: 1.88 bridges/run, 6/8 runs >= 60 s) · avoid spending effort on a game that may not be chosen · team
+- 2026-12-18 · Demo format: recorded video at most, maybe remote access; they may run on different hardware, whichever looks better. Visual quality matters most · team
+- 2026-12-18 · Run placeholder-network speed benchmarks on both Mac M4 (MPS) and Kaggle T4 before fixing the FPS target hardware and model-size range · team
+- 2026-12-18 · Run speed tuning (M0-5) before fixing target hardware · fp16 anomaly and launch-bound numbers make M0-4 provisional · team

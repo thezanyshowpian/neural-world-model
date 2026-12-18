@@ -8,3 +8,4 @@ Format: date · decision · why · who
 - 2026-12-18 · Coders work in git worktrees; Leads merge to main; tickets declare owned files · conflict-free parallel coding · CEO
 - 2026-12-18 · Hardware: train/eval on Kaggle 2x T4 (fp16, ~30 GPU-h/week, 12 h per run), demo on MacBook Air M4 24 GB via MPS · the user's available compute; the Mac is the real-time target · user + CEO
 - 2026-12-18 · Deadline left open for now · user
+- 2026-12-18 · Orchestrator gets the plain Agent tool (allowlist removed): the main agent's Agent(...) allowlist hid Coder types from nested Leads; Orchestrator's spawn scope is now prompt-enforced · escalation 2026-12-18-coder-spawn-blocked (option A) · CEO

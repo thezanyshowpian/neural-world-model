@@ -1,0 +1,85 @@
+{
+ "game": "atlantis",
+ "n_actions": 4,
+ "action_meanings": [
+  "NOOP",
+  "FIRE",
+  "RIGHTFIRE",
+  "LEFTFIRE"
+ ],
+ "obs_shape": [
+  210,
+  160,
+  3
+ ],
+ "flicker": {
+  "frames": 2000,
+  "raw_frac_frames_with_isolated_px_ge5": 0.8013013013013013,
+  "raw_mean_isolated_px": 289.08358358358356,
+  "maxpool2_frac_frames_with_isolated_px_ge5": 0.8412618928392589,
+  "maxpool2_mean_isolated_px": 8.728592889334001,
+  "raw_frac_frames_with_isolated_px_ge1": 0.9184184184184184,
+  "maxpool2_frac_frames_with_isolated_px_ge1": 0.8703054581872809
+ },
+ "survival": [
+  {
+   "steps": 1121,
+   "raw_frames": 4484,
+   "game_seconds_60hz": 74.73333333333333,
+   "score": 12800.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.21
+  },
+  {
+   "steps": 1587,
+   "raw_frames": 6348,
+   "game_seconds_60hz": 105.8,
+   "score": 23200.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.31
+  },
+  {
+   "steps": 1097,
+   "raw_frames": 4388,
+   "game_seconds_60hz": 73.13333333333334,
+   "score": 17900.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.19
+  },
+  {
+   "steps": 1005,
+   "raw_frames": 4020,
+   "game_seconds_60hz": 67.0,
+   "score": 6100.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.19
+  },
+  {
+   "steps": 1323,
+   "raw_frames": 5292,
+   "game_seconds_60hz": 88.2,
+   "score": 20600.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.24
+  }
+ ],
+ "survival_summary": {
+  "mean_steps": 1226.6,
+  "min": 1005,
+  "max": 1587,
+  "mean_game_seconds_60hz": 81.77333333333333,
+  "cap_hit_any": false,
+  "mean_score": 16120.0
+ },
+ "script_wall_s": 2.3
+}

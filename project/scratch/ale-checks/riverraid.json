@@ -1,0 +1,99 @@
+{
+ "game": "riverraid",
+ "n_actions": 18,
+ "action_meanings": [
+  "NOOP",
+  "FIRE",
+  "UP",
+  "RIGHT",
+  "LEFT",
+  "DOWN",
+  "UPRIGHT",
+  "UPLEFT",
+  "DOWNRIGHT",
+  "DOWNLEFT",
+  "UPFIRE",
+  "RIGHTFIRE",
+  "LEFTFIRE",
+  "DOWNFIRE",
+  "UPRIGHTFIRE",
+  "UPLEFTFIRE",
+  "DOWNRIGHTFIRE",
+  "DOWNLEFTFIRE"
+ ],
+ "obs_shape": [
+  210,
+  160,
+  3
+ ],
+ "flicker": {
+  "frames": 2000,
+  "raw_frac_frames_with_isolated_px_ge5": 0.9419419419419419,
+  "raw_mean_isolated_px": 66.79929929929929,
+  "maxpool2_frac_frames_with_isolated_px_ge5": 0.8052078117175764,
+  "maxpool2_mean_isolated_px": 12.84126189283926,
+  "raw_frac_frames_with_isolated_px_ge1": 0.9464464464464465,
+  "maxpool2_frac_frames_with_isolated_px_ge1": 0.9143715573360041
+ },
+ "survival": [
+  {
+   "steps": 598,
+   "raw_frames": 2392,
+   "game_seconds_60hz": 39.86666666666667,
+   "score": 1270.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.12
+  },
+  {
+   "steps": 622,
+   "raw_frames": 2488,
+   "game_seconds_60hz": 41.46666666666667,
+   "score": 1280.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.13
+  },
+  {
+   "steps": 647,
+   "raw_frames": 2588,
+   "game_seconds_60hz": 43.13333333333333,
+   "score": 1090.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.14
+  },
+  {
+   "steps": 1006,
+   "raw_frames": 4024,
+   "game_seconds_60hz": 67.06666666666666,
+   "score": 1710.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.21
+  },
+  {
+   "steps": 587,
+   "raw_frames": 2348,
+   "game_seconds_60hz": 39.13333333333333,
+   "score": 1000.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.12
+  }
+ ],
+ "survival_summary": {
+  "mean_steps": 692.0,
+  "min": 587,
+  "max": 1006,
+  "mean_game_seconds_60hz": 46.13333333333333,
+  "cap_hit_any": false,
+  "mean_score": 1270.0
+ },
+ "script_wall_s": 1.9
+}

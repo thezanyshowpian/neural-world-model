@@ -1,0 +1,90 @@
+{
+ "game": "enduro",
+ "n_actions": 9,
+ "action_meanings": [
+  "NOOP",
+  "FIRE",
+  "RIGHT",
+  "LEFT",
+  "DOWN",
+  "DOWNRIGHT",
+  "DOWNLEFT",
+  "RIGHTFIRE",
+  "LEFTFIRE"
+ ],
+ "obs_shape": [
+  210,
+  160,
+  3
+ ],
+ "flicker": {
+  "frames": 2000,
+  "raw_frac_frames_with_isolated_px_ge5": 0.6491491491491491,
+  "raw_mean_isolated_px": 24.43843843843844,
+  "maxpool2_frac_frames_with_isolated_px_ge5": 0.19328993490235352,
+  "maxpool2_mean_isolated_px": 4.1006509764646975,
+  "raw_frac_frames_with_isolated_px_ge1": 0.8188188188188188,
+  "maxpool2_frac_frames_with_isolated_px_ge1": 0.414621932899349
+ },
+ "survival": [
+  {
+   "steps": 3328,
+   "raw_frames": 13312,
+   "game_seconds_60hz": 221.86666666666667,
+   "score": 0.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.78
+  },
+  {
+   "steps": 3328,
+   "raw_frames": 13312,
+   "game_seconds_60hz": 221.86666666666667,
+   "score": 0.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.82
+  },
+  {
+   "steps": 3328,
+   "raw_frames": 13312,
+   "game_seconds_60hz": 221.86666666666667,
+   "score": 0.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.81
+  },
+  {
+   "steps": 3328,
+   "raw_frames": 13312,
+   "game_seconds_60hz": 221.86666666666667,
+   "score": 0.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.78
+  },
+  {
+   "steps": 3328,
+   "raw_frames": 13312,
+   "game_seconds_60hz": 221.86666666666667,
+   "score": 0.0,
+   "terminated_or_truncated_by_game": true,
+   "hit_cap": false,
+   "lives_last": 0,
+   "wall_s": 0.78
+  }
+ ],
+ "survival_summary": {
+  "mean_steps": 3328.0,
+  "min": 3328,
+  "max": 3328,
+  "mean_game_seconds_60hz": 221.86666666666667,
+  "cap_hit_any": false,
+  "mean_score": 0.0
+ },
+ "script_wall_s": 5.2
+}

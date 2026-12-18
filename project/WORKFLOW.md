@@ -14,10 +14,11 @@
 | 3 | `research-scout` (web research + small local tests) | Haiku, medium | Orchestrator | nothing |
 | 2 | Temporary Specialists `temp-*` | Sonnet, medium (default) | Orchestrator, after CEO approval | nothing |
 
-What the platform enforces (.claude/settings.json and agent `tools`): the Orchestrator's spawn
-allowlist; nesting depth 2 below the Orchestrator (Coders cannot spawn); at most 6 subagents at
+What the platform enforces (.claude/settings.json and agent `tools`): nesting depth 2 below the Orchestrator (Coders cannot spawn); at most 6 subagents at
 once; Coders, QA, Runner, Analyst and Scouts have no Agent tool. What only these rules enforce:
-a Lead spawning only its own pillar's agents, file ownership, and who talks to whom.
+the Orchestrator spawning only Leads / qa-coder / Scouts / approved temps (an `Agent(...)`
+allowlist on the main agent hides every other type from nested agents too, so Leads could not
+spawn Coders; see escalations/2026-12-18-coder-spawn-blocked.md), a Lead spawning only its own pillar's agents, file ownership, and who talks to whom.
 
 ## 2. Communication
 | Path | Rule |
@@ -84,8 +85,7 @@ Every acceptance criterion verified by the Orchestrator itself, qa-coder green o
 STATE.md updated, decisions logged, tag `m<N>`, short report to the CEO.
 
 ## 9. Temporary Specialists
-The CEO writes `.claude/agents/temp-<name>.md` from project/templates/temp-specialist.md, adds
-`temp-<name>` to the Orchestrator's `tools` allowlist, and logs it in DECISIONS.md. The
+The CEO writes `.claude/agents/temp-<name>.md` from project/templates/temp-specialist.md and
+logs the approval in DECISIONS.md. The
 Orchestrator spawns it (agent definitions load at session start, so restart the Orchestrator
-session after adding one). When its deliverable is accepted, the CEO removes the file and the
-allowlist entry.
+session after adding one). When its deliverable is accepted, the CEO removes the file.

@@ -9,3 +9,5 @@ Project decisions so far (date · decision · why · who).
 - 2026-12-18 · Demo format: recorded video at most, maybe remote access; they may run on different hardware, whichever looks better. Visual quality matters most · team
 - 2026-12-18 · Run placeholder-network speed benchmarks on both Mac M4 (MPS) and Kaggle T4 before fixing the FPS target hardware and model-size range · team
 - 2026-12-18 · Run speed tuning (M0-5) before fixing target hardware · fp16 anomaly and launch-bound numbers make M0-4 provisional · team
+- 2026-12-18 · Accept M0-5 Kaggle overrun (0.56 vs 0.3 GPU-h; one-time compile cost) · small share of weekly quota · team
+- 2026-12-18 · Demo video recorded on T4 (more speed margin for extra denoising steps / sharper frames); real-time on Mac M4 shown as a bonus. Speed no longer limits model size (all placeholder sizes to 52M reach 15 FPS at 1-4 steps on both machines) · M0-5 results · team

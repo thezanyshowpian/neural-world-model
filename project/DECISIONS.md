@@ -15,3 +15,4 @@ Format: date · decision · why · who
 - 2026-12-18 · Demo format: recorded video at most, maybe remote access; they may run on different hardware, whichever looks better. Visual quality matters most · user
 - 2026-12-18 · Run placeholder-network speed benchmarks on both Mac M4 (MPS) and Kaggle T4 before fixing the FPS target hardware and model-size range · user + CEO
 - 2026-12-18 · Run speed tuning (M0-5) before fixing target hardware · fp16 anomaly and launch-bound numbers make M0-4 provisional · user (via CEO)
+- 2026-12-18 · Explainer writes automatic DIGEST notes (project/explainer/digests/) after significant jobs or every 3 tasks, without being asked · user request · user + CEO

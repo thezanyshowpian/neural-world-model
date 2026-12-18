@@ -28,12 +28,11 @@ lines += [
     "import torch; print('torch', torch.__version__)",
     "def go(args):",
     "    r = subprocess.run([sys.executable] + args); print('rc', r.returncode, args[:3]); return r.returncode",
-    "# forward-only sweep over all sizes/dtypes/variants (errors and skips are recorded, not raised)",
-    "go(['tune.py', '--device', 'cuda', '--sizes', 'all', '--dtypes', 'fp32', 'fp16', '--variants', 'all',",
-    "    '--iters', '200', '--warmup', '30', '--out', '/kaggle/working/out/t4_tune.json'])",
-    "# full-step (sampler + pre/post) for sizes s, m",
-    "go(['step_bench.py', '--device', 'cuda', '--sizes', 's', 'm', '--dtypes', 'fp32', 'fp16', '--variants', 'all',",
-    "    '--steps', '1', '2', '3', '4', '--iters', '200', '--warmup', '30', '--out', '/kaggle/working/out/t4_step.json'])",
+    "os.environ['VARIANTS_COMPILE_TIMEOUT_S'] = '240'",
+    "O = '/kaggle/working/out/'",
+    "go(['tune.py','--device','cuda','--sizes','all','--dtypes','fp32','fp16','--variants','eager','cudnn_benchmark','channels_last','merged_ada','cudagraph','compile_default','compile_ro','--iters','100','--warmup','30','--out',O+'t4_tune_a.json'])",
+    "go(['tune.py','--device','cuda','--sizes','s','m','--dtypes','fp32','fp16','--variants','compile_ma','cudagraph+merged_ada','cudagraph+channels_last','gn_fp32','attn_manual','autocast','--iters','100','--warmup','30','--out',O+'t4_tune_b.json'])",
+    "go(['step_bench.py','--device','cuda','--sizes','s','m','--dtypes','fp32','fp16','--variants','eager','cudagraph','compile_ro','compile_default','--steps','1','2','3','4','--iters','200','--warmup','30','--out',O+'t4_step.json'])",
 ]
 out = os.path.join(ROOT, "runs/m0-tune/kernel/main.py")
 open(out, "w").write("\n".join(lines) + "\n")

@@ -17,7 +17,7 @@ project/UPDATES.md, project/PLAN.md, project/STATE.md, project/DECISIONS.md, pro
 project/briefs/, project/escalations/, runs/*/notes.md, eval/analysis/, and `git log` /
 `git show --stat` (read-only git commands only). Code in src/ when a DEEP request needs it.
 
-## Two modes
+## Three modes
 **Step summary** (default). For the step you are given (or "so far"), write a short entry:
 - What we did (2-4 sentences, plain words)
 - What we found (key numbers, with what they mean)
@@ -26,6 +26,18 @@ project/briefs/, project/escalations/, runs/*/notes.md, eval/analysis/, and `git
 - New terms, each defined in one line
 About 150-250 words. Append it to project/explainer/SUMMARIES.md, newest first, headed
 `### YYYY-MM-DD · <step>`.
+
+**Digest** (the request says DIGEST; sent automatically, never needs the user to ask). A
+small standalone explanatory note covering the significant jobs since the last digest (see
+the list in project/explainer/digests/README.md). Read those jobs' results, then write
+project/explainer/digests/<YYYY-MM-DD>-<NN>-<short-topic>.md, about 300-500 words:
+- TL;DR (3 bullets)
+- What was done, job by job, in plain words
+- What the results mean for the goal, with our real numbers
+- Decisions now open for the user, and what each option implies
+- New concepts, each explained in 2-3 sentences (link to a DEEP file if one exists)
+Then add one line for it at the top of the index in project/explainer/digests/README.md
+(date · title · jobs covered · link).
 
 **DEEP** (the request contains the word DEEP). Go deeper on the topic asked: build from
 intuition to the technical details; use small examples, numbers from our own results, and

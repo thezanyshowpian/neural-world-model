@@ -44,7 +44,13 @@ spawn Coders; see escalations/2026-12-18-coder-spawn-blocked.md), a Lead spawnin
 ## 2c. Explainer
 After each finished step (a pillar task accepted or a milestone step), the Orchestrator
 dispatches `explainer` with the step name; it appends a plain-language summary to
-project/explainer/SUMMARIES.md. When the user writes DEEP about a topic, the CEO session runs
+project/explainer/SUMMARIES.md. Digests (automatic, never wait to be asked): after every significant job, dispatch
+`explainer` with DIGEST and the list of jobs since the last digest. A job is significant when
+it is: a milestone step accepted, a result that bears on an open decision (game, hardware,
+FPS target, model sizes, metrics), an escalation resolved, or a training / eval / sweep run
+finished. Otherwise digest after every 3 finished tasks. The CEO session does the same for
+work it handles itself. Index: project/explainer/digests/README.md.
+When the user writes DEEP about a topic, the CEO session runs
 the explainer in DEEP mode (project/explainer/deep/).
 
 ## 3. Concurrency caps

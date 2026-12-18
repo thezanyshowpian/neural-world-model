@@ -24,7 +24,7 @@ Stale claims (holder finished or crashed) are released by the Orchestrator.
 ## Current holder
 | Device | Holder (agent) | Job / run_id | Claimed at | Expected end |
 |---|---|---|---|---|
-| | | | | |
+| kaggle-t4x2 (1 T4) | p3-runtime-lead | m0-tune-t4 | 2026-12-18 | +20 min |
 
 ## Waiting
 | Agent | Job | Requested at |

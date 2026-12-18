@@ -1,6 +1,30 @@
 # Step summaries (written by the explainer, newest first)
 
 
+
+### 2026-12-18 · M0-4 — speed benchmark of placeholder U-Nets (Mac M4 vs Kaggle T4)
+
+**What we did.** Before training anything, we built five untrained "stand-in" denoisers (U-Nets, the image-to-image networks that diffusion models use) from 1.1M to 52.6M parameters. We timed one forward pass on a MacBook Air M4 and a Kaggle Tesla T4 GPU, with batch size 1 (one frame at a time, as in play). Then we converted time into frames per second (FPS) for 1 to 4 denoising steps per frame.
+
+**What we found.**
+- FPS = 1000 / (steps x ms per pass). This ignores sampler, display and input handling, so it is a best case.
+- Reaching 15 FPS on the M4: 1 step allows even the 52M model. At 2-4 steps only the 2.5M model (s) works.
+- On the T4: 1-2 steps allow the 52M model, 3 steps the 8.7M model (17.2 FPS), and 4 steps the 2.5M model.
+- Below about 2.5M parameters the two machines tie (~10-12 ms). From about 9M up, the T4 is about 2x faster.
+- No slowdown from heat in 60 s on the M4 (43.1 vs 42.9 ms).
+
+**Why it matters.** Interactive speed likely means few denoising steps and a small model. The research question (how small?) is bounded from above by these numbers.
+
+**What's next / risk.** Optimisation: torch.compile, CUDA graphs, channels_last. Caveats: the small models are flat at ~10 ms, which suggests overhead from many tiny operations, not real compute. fp16 was slower than fp32 on both machines, and nobody has investigated why. Weights are random, so quality is untested. A fanless Air might throttle in a longer demo.
+
+**New terms.**
+- Denoising step: one network pass that removes some noise from the frame.
+- FLOPs: count of arithmetic operations per pass.
+- Launch-bound: slow because of per-operation start-up cost, not math.
+- fp16/fp32: 16-bit or 32-bit number precision.
+- p90: the time that 90% of passes beat.
+- MPS: Apple's GPU backend for PyTorch.
+
 ### 2026-12-18 · M0 — River Raid policy retry (p1-002) and GAME_CHOICE.md
 
 **What we did.** We are choosing between two Atari games: Enduro (racing) and River Raid (a plane flying up a scrolling river). To judge River Raid we need a scripted "player" that makes varied, long gameplay data. The first player (v1) was weak, so p1-002 built v2. It reads the screen only (it never peeks at game memory). It also reads the fuel gauge from pixels and plans a few steps ahead to dodge ships and helicopters. Memory is used only to check the reader. The Orchestrator then wrote GAME_CHOICE.md, a side-by-side comparison. It deliberately does not pick the game.

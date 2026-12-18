@@ -28,6 +28,9 @@ def make_policy(game: str, name: str, n_actions: int):
         return RandomPersist(n_actions, 4)
     if name == "scripted":
         return {"riverraid": RiverRaidScripted, "enduro": EnduroScripted, "atlantis": AtlantisFireRotation}[game]()
+    if name == "scripted_v2" and game == "riverraid":
+        from .riverraid_v2 import RiverRaidV2
+        return RiverRaidV2()
     if name == "scripted_fuel" and game == "riverraid":
         from .riverraid import RiverRaidScripted as R
         return R(chase_fuel=True)
@@ -48,6 +51,8 @@ def run_episode(args):
     gym.register_envs(ale_py)
     from .enduro import stage_palette
     from .riverraid import fuel_gauge
+    from .riverraid_v2 import read_fuel, death_cause
+    from collections import deque
     env = gym.make(GAMES[game], full_action_space=False)
     n_act = env.action_space.n
     pol = make_policy(game, pol_name, n_act)
@@ -60,6 +65,9 @@ def run_episode(args):
     lives_tr, fuel_tr, pal_first, strip = [], [], {}, []
     pal_count = Counter()
     ended = "cap"
+    ra = game == "riverraid"
+    fuel_ram, fuel_rd, life_loss, deaths, fbuf = [], [], [], [], deque(maxlen=40)
+    prev_lives, rd_last, n_bridges = 4, 255.0, 0
     for t in range(max_steps):
         a = pol.act(obs, info)
         obs, r, te, tr, info = env.step(a)
@@ -70,6 +78,17 @@ def run_episode(args):
             rewards[int(r)] += 1
         if r >= 500 and game == "riverraid":
             big.append(t)
+        if ra:
+            fr_ram = int(env.unwrapped.ale.getRAM()[55])
+            rd_last = read_fuel(obs, rd_last)
+            fuel_ram.append(fr_ram)
+            fuel_rd.append(rd_last)
+            fbuf.append(obs.copy())
+            lv = int(info.get("lives", prev_lives))
+            if lv < prev_lives:
+                life_loss.append(t)
+                deaths.append(dict(step=t, bridges_so_far=len(big), **death_cause(list(fbuf), fuel_ram)))
+            prev_lives = lv
         ph16.add(phash16(obs))
         ah8.add(ahash8(obs))
         if t % 50 == 0:
@@ -90,7 +109,9 @@ def run_episode(args):
     return dict(seed=seed, steps=steps, score=score, ended=ended, ph16=ph16, ah8=ah8,
                 acts=dict(acts), rewards=dict(rewards), bridge_steps=big, lives=lives_tr,
                 fuel=fuel_tr, pal_count=dict(pal_count), pal_first=pal_first, strip=strip,
-                n_actions=n_act, n_ph16=len(ph16), n_ah8=len(ah8))
+                n_actions=n_act, n_ph16=len(ph16), n_ah8=len(ah8),
+                fuel_ram=np.array(fuel_ram, dtype=np.uint8), fuel_rd=np.array(fuel_rd, dtype=np.float32),
+                life_loss=life_loss, deaths=deaths)
 
 
 def summarize(game, pol_name, eps, max_steps):
@@ -120,6 +141,7 @@ def summarize(game, pol_name, eps, max_steps):
         s["lives_trace"] = [e["lives"] for e in eps]
         s["fuel_needle_trace"] = [e["fuel"] for e in eps]
         s["reward_counts"] = [e["rewards"] for e in eps]
+        s.update(riverraid_extra(eps))
     if game == "enduro":
         tot = Counter()
         first = {}
@@ -129,6 +151,39 @@ def summarize(game, pol_name, eps, max_steps):
         s["palettes"] = [dict(sky=list(k[0]), ground=list(k[1]), steps_total=v) for k, v in tot.most_common()]
         s["palette_per_ep"] = [[dict(sky=list(k[0]), ground=list(k[1]), steps=v) for k, v in e["pal_count"].items()] for e in eps]
     return s
+
+
+def riverraid_extra(eps):
+    """Fuel coverage from the RAM trace, fuel-reader error vs RAM[55], death causes."""
+    per, err_all, ram_all = [], [], []
+    for e in eps:
+        f, rd, ll = e["fuel_ram"].astype(int), e["fuel_rd"].astype(float), e["life_loss"]
+        d = np.diff(f)
+        jumps = [i + 1 for i in np.nonzero(d >= 3)[0]]
+        # a life loss resets fuel to 255 at respawn: ignore jumps within 25 steps around a life loss
+        refuels = [j for j in jumps if not any(-25 <= j - l <= 25 for l in ll)]
+        per.append(dict(seed=e["seed"], fuel_min=int(f.min()), fuel_mean=float(f.mean()),
+                        n_refuels=len(refuels), frac_below_25pct=float((f < 64).mean()),
+                        lives_lost=len(ll), reader_mae=float(np.abs(rd - f).mean()),
+                        deaths=e["deaths"]))
+        err_all.append(np.abs(rd - f))
+        ram_all.append(f)
+    err, ram = np.concatenate(err_all), np.concatenate(ram_all)
+    bins = [(0, 64), (64, 128), (128, 192), (192, 256)]
+    out = dict(fuel_per_episode=per, reader_mae_all=float(err.mean()),
+               reader_mae_median=float(np.median(err)),
+               reader_mae_by_ram_bin={f"{a}-{b - 1}": (float(err[(ram >= a) & (ram < b)].mean()) if ((ram >= a) & (ram < b)).any() else None) for a, b in bins},
+               reader_bias_by_ram_bin={}, fuel_min=min(p["fuel_min"] for p in per),
+               fuel_mean=float(np.mean([p["fuel_mean"] for p in per])),
+               refuels_per_ep=[p["n_refuels"] for p in per],
+               frac_below_25pct=float(np.mean([p["frac_below_25pct"] for p in per])))
+    rd_all = np.concatenate([e["fuel_rd"].astype(float) for e in eps])
+    for a, b in bins:
+        k = (ram >= a) & (ram < b)
+        out["reader_bias_by_ram_bin"][f"{a}-{b - 1}"] = float((rd_all[k] - ram[k]).mean()) if k.any() else None
+    causes = Counter(d["cause"] for p in per for d in p["deaths"])
+    out["death_causes"] = dict(causes)
+    return out
 
 
 def save_strip(path, frames, n=8):

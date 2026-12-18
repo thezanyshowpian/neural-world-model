@@ -1,0 +1,14 @@
+{
+ "riverraid": {
+  "raw_frac_frames_cluster": 0.7177177177177178,
+  "maxpool2_frac_frames_cluster": 0.008512769153730596
+ },
+ "enduro": {
+  "raw_frac_frames_cluster": 0.3833833833833834,
+  "maxpool2_frac_frames_cluster": 0.026539809714571858
+ },
+ "atlantis": {
+  "raw_frac_frames_cluster": 0.7037037037037037,
+  "maxpool2_frac_frames_cluster": 0.0
+ }
+}

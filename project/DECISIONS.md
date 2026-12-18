@@ -6,3 +6,5 @@ Format: date · decision · why · who
 - 2026-12-18 · Native nested subagents (Leads spawn their own Coders), depth 2 below the Orchestrator, at most 6 at once · verified working on Claude Code 2.1.177 · user + CEO
 - 2026-12-18 · P2 Lead runs on Opus; other Leads and Coders on Sonnet; Runner and Scouts on Haiku · drift and architecture are the riskiest reasoning · CEO
 - 2026-12-18 · Coders work in git worktrees; Leads merge to main; tickets declare owned files · conflict-free parallel coding · CEO
+- 2026-12-18 · Hardware: train/eval on Kaggle 2x T4 (fp16, ~30 GPU-h/week, 12 h per run), demo on MacBook Air M4 24 GB via MPS · the user's available compute; the Mac is the real-time target · user + CEO
+- 2026-12-18 · Deadline left open for now · user

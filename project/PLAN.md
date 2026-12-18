@@ -2,7 +2,7 @@
 
 ## Open decisions (to settle with the user before M0 closes)
 - [ ] Game: shortlist from P1 + Scout, final pick by the user
-- [ ] Hardware for training and for the demo (sets model sizes, P3 approach, GPU_QUEUE rules)
+- [x] Hardware: train on Kaggle 2x T4, demo on MacBook Air M4 24 GB (see GPU_QUEUE.md)
 - [ ] Deadline (sets milestone dates and sweep size)
 - [ ] Interactive speed target (default: 15+ FPS on the demo machine)
 
@@ -18,4 +18,12 @@
 | M6 | Demo video + write-up | temp-demo | video, slides/write-up | TBD |
 
 ## Current milestone
-M0, not started (waiting for the open decisions above).
+M0 is ACTIVE. Tasks:
+1. Kaggle smoke test (P2 via p2-experiment-runner): push a tiny private kernel on 2x T4 that
+   prints torch/CUDA versions, both GPUs, and a short fp16 matmul benchmark per GPU; pull the
+   output; record it in GPU_QUEUE.md. Accept: both T4s visible, output saved under runs/m0-smoke/.
+2. Game shortlist (P1, with Scout briefs): 3-5 candidate games available in Gymnasium/ALE that
+   have NO published world model; for each: novelty evidence with links, action set size,
+   visual complexity, visible state (score/lives), why it would make a good demo, risks.
+   Write project/specs/game-shortlist.md. The user picks the game with the CEO; do not pick.
+M0 closes when the game is picked and both tasks are accepted.

@@ -6,6 +6,14 @@ Format: `### YYYY-MM-DD HH:MM · <agent> · <task>` then 1-4 lines: result, key 
 
 ## Log
 
+### 2026-12-18 · orchestrator · p1-001 verified, finalists policy columns filled
+- p1-data-lead spawned p1-policy-coder (nested spawn works); merged e880379. Report: specs/policy-prototypes.md.
+- Enduro scripted: night + fog reached (YES, clock-driven, also under random); episodes always 3328 steps, day 2 never reached. River Raid scripted: ~894 steps (~60 s), 1 bridge/episode (2 in 2/8) -> NOT several. Atlantis fire_rotation: ~1750 steps, lowest variety.
+- Ranking unchanged: Enduro > River Raid > Atlantis. Orchestrator re-ran smoke test (5 passed) and spot episodes; numbers match.
+
+### 2026-12-18 · p1-data-lead · policy prototypes (ticket p1-001) DONE
+Scripted/random/fire-rotation policies + coverage metrics in src/p1/policies; 8 episodes per policy; evidence in project/scratch/p1-001/. Follow-ups: day-2-capable Enduro policy, River Raid fuel reader, add pytest to deps.
+
 ### 2026-12-18 11:30 · orchestrator · M0 finalists comparison
 specs/game-finalists.md: none of River Raid / Enduro / Atlantis has a playable world model, and none is in Atari-100k. Provisional ranking: Enduro > River Raid > Atlantis. Policy columns pending ticket p1-001 (Coder spawn was blocked; escalations/2026-12-18-coder-spawn-blocked.md, resolved by CEO).
 ### 2026-12-18 10:49 · research-scout · ALE small tests

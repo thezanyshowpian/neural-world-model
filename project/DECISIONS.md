@@ -11,3 +11,4 @@ Format: date · decision · why · who
 - 2026-12-18 · Orchestrator gets the plain Agent tool (allowlist removed): the main agent's Agent(...) allowlist hid Coder types from nested Leads; Orchestrator's spawn scope is now prompt-enforced · escalation 2026-12-18-coder-spawn-blocked (option A) · CEO
 - 2026-12-18 · Added `explainer` agent (Sonnet, medium): plain-language step summaries for the user; deeper explanations on the keyword DEEP · user request · user + CEO
 - 2026-12-18 · Game: Enduro and River Raid both kept open; River Raid gets a second policy attempt; decision via project/GAME_CHOICE.md with the user's teammates · user
+- 2026-12-18 · River Raid policy attempt 3 held until the team picks a game (current v2: 1.88 bridges/run, 6/8 runs >= 60 s) · avoid spending effort on a game that may not be chosen · user

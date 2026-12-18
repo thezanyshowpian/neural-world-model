@@ -8,9 +8,10 @@ from multiprocessing import Pool
 from tune import ep
 
 SPACE = dict(
-    hw=[4, 5, 6, 7], look=[60, 80, 110, 140], path_min=[10, 20, 30, 45, 60], refuel_thr=[100, 140, 170, 200, 230],
+    hw=[4, 5, 6, 7], look=[60, 80, 110, 140], path_min=[0, 10, 30, 60], refuel_thr=[100, 140, 170, 200, 230],
     depot_w=[1.5, 3.0, 6.0], depot_slow=[0, 90, 130], slow_d=[0, 40, 70], centre_w=[0.2, 0.5, 1.0],
-    lam=[0.5, 1.0, 2.0], dead=[2, 3, 5], hw_near=[8, 10, 12], near_rows=[20, 30, 40])
+    lam=[0.5, 1.0, 2.0], dead=[2, 3, 5], hw_near=[8, 10, 12], near_rows=[20, 30, 40],
+    plan_steps=[0, 30, 40], lat=[1, 2], plan_margin=[0, 3, 6])
 
 if __name__ == "__main__":
     n, rs = int(sys.argv[1]), int(sys.argv[2])

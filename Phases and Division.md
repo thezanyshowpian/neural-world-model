@@ -55,7 +55,7 @@ policy; record with them once merged.
 
 ### Division of work: same goal, different approaches, in parallel
 
-#### Adnan and Yuvraj: RL agent/ Scripted expert
+#### Adnan and Yuvraj: RL agent / Scripted expert
 ##### RL Agent
 Train an agent that actually drives well, then record it at several skill levels.
 - **Method:** PPO (e.g. Stable-Baselines3 or CleanRL) on `ALE/Enduro-v5` with standard Atari

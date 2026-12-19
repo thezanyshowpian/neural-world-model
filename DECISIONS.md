@@ -12,3 +12,5 @@ Project decisions so far (date · decision · why · who).
 - 2026-12-18 · Accept M0-5 Kaggle overrun (0.56 vs 0.3 GPU-h; one-time compile cost) · small share of weekly quota · team
 - 2026-12-18 · Demo video recorded on T4 (more speed margin for extra denoising steps / sharper frames); real-time on Mac M4 shown as a bonus. Speed no longer limits model size (all placeholder sizes to 52M reach 15 FPS at 1-4 steps on both machines) · M0-5 results · team
 - 2026-12-20 · Game: Enduro (final). River Raid dropped; its policy attempt 3 cancelled · team decision; Enduro has easier data, more variety, higher novelty confidence · team
+- 2026-12-20 · Shared setup: use this repo's setup (src/, requirements.txt, our env settings) for now · team
+- 2026-12-20 · No deadline constraint; unreadable odometer/cars-left digits at low resolution are accepted (not a target) · team

@@ -122,8 +122,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - One branch per piece of work, named `<name>/m1-<what>`, e.g. `adnan/m1-rl-agent`,
   `yuvraj/m1-scripted-expert`, `tejas/m1-noisy-explorer`.
 - Your code lives in your own folder so nobody collides:
-  - Adnan: `src/data/policies/rl/`
-  - Yuvraj: `src/data/policies/scripted/`
+  - Adnan: `src/data/policies/rl/adnan` or `src/data/policies/scripted/adnan`
+  - Yuvraj: `src/data/policies/scripted/yuvraj` or `src/data/policies/rl/yuvraj`
   - Tejas: `src/data/policies/explorer/`
   - Tests in `tests/data/<your-track>/`
 - **Don't commit data** (frames, episodes, checkpoints): they're git-ignored. Share datasets

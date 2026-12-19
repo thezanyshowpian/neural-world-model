@@ -55,7 +55,8 @@ policy; record with them once merged.
 
 ### Division of work: same goal, different approaches, in parallel
 
-#### Adnan: RL agent/ Scripted expert
+#### Adnan and Yuvraj: RL agent/ Scripted expert
+##### RL Agent
 Train an agent that actually drives well, then record it at several skill levels.
 - **Method:** PPO (e.g. Stable-Baselines3 or CleanRL) on `ALE/Enduro-v5` with standard Atari
   wrappers (grayscale 84x84 frame stack for the *agent's* input only; recording stays at our
@@ -66,7 +67,7 @@ Train an agent that actually drives well, then record it at several skill levels
   actions appear, not only the agent's favourite.
 - Goal: the only track likely to reach **day 2** and dense traffic.
 
-#### Yuvraj: RL agent/ Scripted expert
+##### Scripted expert
 A hand-written driver built from game rules, with randomised style.
 - **Method:** start from our existing `src/p1/policies/enduro.py`. Read car positions from
   pixels (or ALE RAM), keep a lane, overtake when there's a gap, brake when a car is close,
@@ -76,6 +77,8 @@ A hand-written driver built from game rules, with randomised style.
 - Deliberately include imperfect moves: late brakes, near misses, occasional crashes.
 - Goal: long, purposeful episodes that pass many cars and cover all stages with realistic
   driving.
+  
+##### We can choose the best of 2 or merge methods
 
 #### Tejas: Noisy explorer
 Maximum variety of actions and situations.

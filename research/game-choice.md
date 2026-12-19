@@ -9,7 +9,7 @@ step is 4 frames, about 1/15 s, so 900 steps is about 60 s.
 ## 1. Side by side
 | | Enduro (`ALE/Enduro-v5`) | River Raid (`ALE/Riverraid-v5`) |
 |---|---|---|
-| Playable world model already exists? | None found. Prior art: a 2021 student VAE (bharad96/RL-World-Model), not playable | None found. Prior art: FAE (arXiv 2508.11836), a program-extraction model, not neural and not playable |
+| Playable world model already exists? | None found (re-checked 2026-12-20). Prior art: a 2021 student VAE (bharad96/RL-World-Model), not playable. Cloning Atari Worlds (arXiv 2612.13841) covers 26 games, not Enduro | None found. Prior art: FAE (arXiv 2508.11836), a program-extraction model, not neural and not playable |
 | In Atari-100k (DIAMOND/IRIS/STORM)? | No | No |
 | Scout's novelty confidence | medium-high | medium |
 | Actions (minimal set) | 9 | 18 |
@@ -21,6 +21,9 @@ step is 4 frames, about 1/15 s, so 900 steps is about 60 s.
 | Where it falls short | day 2 never reached. The policy nets only 1-53 of the 200 cars needed | 30 of 32 v2 deaths are ships or helicopters, mostly at the same spot after bridge 1. Only 3 of 8 episodes refuelled |
 
 ## 2. Caveats on the evidence
+- **Novelty re-check (2026-12-20).** "Cloning Atari Worlds" (Claws, arXiv 2612.13841) is a neural Transformer dynamics model with a per-pixel renderer, not diffusion. It covers the 26 Atari-100k games, and Enduro is not among them (0 mentions in the full text). It reports no inference FPS. Code is marked "soon"; the project page has a live browser demo. A wider 2025-2026 sweep found no playable Enduro world model (the nearest is a community Space Invaders diffusion demo). Briefs: briefs/2026-12-20-cloning-atari-worlds.md and briefs/2026-12-20-enduro-wm-sweep.md.
+- **Claim wording to use:** "To our knowledge, no playable neural world model of Atari Enduro had been published as of December 2026. Recent multi-game Atari world models, DIAMOND (2024) and Cloning Atari Worlds (2026), cover the 26 Atari-100k games, which do not include Enduro." Do not write "first ever"; our searches were not exhaustive.
+- **Worth adopting from Claws:** time-to-state-loss as a coherence metric (it reports DIAMOND and IRIS lose game state at a median of 4.7 s and 2.0 s), and noise-injection robustness tests (sigma 0.4-0.8). P4 should consider both for the 60 s eval.
 - **The novelty checks were searches, not proofs.** YouTube, GitHub code search and Papers With Code were covered only partly. Both games appear in the Atari-57 tables used by Dreamer-style agents. Those are RL scores, not playable models.
 - **The flicker figure comes from a pixel heuristic, not from sprite segmentation.** Max-pooling fixes most of it for both games. River Raid has more raw flicker, so it depends more on max-pooling.
 - **Enduro's timeline is fixed.** Stages follow the in-game clock and do not depend on the policy, so every episode passes through the same sequence. Seeds only change sticky actions, so episodes differ little.

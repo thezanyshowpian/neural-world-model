@@ -12,7 +12,7 @@ sample frames + scripts in project/scratch/ale-checks/. ALE 0.12.1, v5 defaults 
 | Playable world model exists? | No. Only FAE (arXiv 2508.11836): a program-based, non-neural model, not playable | No. Only a 2021 student VAE project (github.com/bharad96/RL-World-Model), not playable | No |
 | In Atari-100k (DIAMOND/IRIS/STORM)? | No | No | No |
 | Appears in Atari-57-style tables (Dreamer etc.) | yes (per-game numbers not verified) | yes (DreamerV2 table; Optimistic WM arXiv 2602.10044 curves) | yes (DreamerV3, numbers not verified) |
-| Novelty verdict (Scout) | weak prior art, medium confidence | novel as playable, med-high | novel, medium-high |
+| Novelty verdict (Scout) | weak prior art, medium confidence | novel as playable, med-high (re-checked 2026-12-20: Claws 2612.13841 excludes Enduro) | novel, medium-high |
 | Minimal actions | 18 | 9 | 4 |
 | Obs | 210x160x3 | 210x160x3 | 210x160x3 |
 | Raw flicker (heuristic) | 71.8% of frames | 38.3% | 70.4% |
@@ -48,3 +48,9 @@ consistent with the report.
 Flicker is a pixel heuristic without sprite segmentation. Per-game Dreamer scores are not
 verified. The novelty searches are thorough but not exhaustive: YouTube and GitHub code
 search were partial.
+Re-check 2026-12-20 (briefs/2026-12-20-cloning-atari-worlds.md, briefs/2026-12-20-enduro-wm-sweep.md):
+Cloning Atari Worlds (arXiv 2612.13841, Transformer + renderer, not diffusion) covers the 26
+Atari-100k games without Enduro. No other 2025-2026 playable Enduro world model was found.
+Claim wording: "To our knowledge, no playable neural world model of Atari Enduro had been
+published as of December 2026."
+

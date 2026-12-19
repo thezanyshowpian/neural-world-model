@@ -8,6 +8,8 @@ Everything we have found so far, newest work at the bottom of each list.
 - [briefs/2026-12-18-novelty-enduro.md](briefs/2026-12-18-novelty-enduro.md)
 - [briefs/2026-12-18-novelty-riverraid.md](briefs/2026-12-18-novelty-riverraid.md)
 - [briefs/2026-12-18-riverraid-mechanics.md](briefs/2026-12-18-riverraid-mechanics.md)
+- [briefs/2026-12-20-cloning-atari-worlds.md](briefs/2026-12-20-cloning-atari-worlds.md)
+- [briefs/2026-12-20-enduro-wm-sweep.md](briefs/2026-12-20-enduro-wm-sweep.md)
 - [game-choice.md](game-choice.md)
 - [game-finalists.md](game-finalists.md)
 - [game-shortlist.md](game-shortlist.md)

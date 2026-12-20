@@ -37,6 +37,14 @@ def read_ram(env):
     return int(ram[RAM_SPEED]), int(ram[RAM_PLAYER_X])
 
 
+def ale_ram(env):
+    """Copy of the full 128-byte emulator RAM (uint8), or None if the env has no ALE (fakes)."""
+    ale = getattr(getattr(env, "unwrapped", env), "ale", None)
+    if ale is None:
+        return None
+    return np.array(ale.getRAM(), dtype=np.uint8, copy=True)
+
+
 def make_env(verbose: bool = False):
     """Env exactly as spec section 1."""
     import ale_py
@@ -182,6 +190,16 @@ def record_episode(policy, seed, out_dir, track="", max_steps=None, size=fmt.SIZ
     env = make_env() if own_env else env
     try:
         pol.reset(seed)
+        ep_extra = dict(extra) if extra else {}
+        if hasattr(pol, "describe"):
+            ep_extra["policy_style"] = pol.describe()
+        needs_ram = bool(getattr(pol, "needs_ram", False))
+
+        def pol_info(info):
+            if not needs_ram:
+                return info
+            r = ale_ram(env)
+            return info if r is None else {**info, "ram": r}
         obs, info = env.reset(seed=seed)
         get_ram = (lambda: read_ram(env)) if ram else (lambda: None)
         ep = EpisodeBuilder(obs, size, get_ram())
@@ -190,10 +208,10 @@ def record_episode(policy, seed, out_dir, track="", max_steps=None, size=fmt.SIZ
             if max_steps is not None and len(ep) >= max_steps:
                 truncated = True
                 break
-            a = int(pol.act(obs, info))
+            a = int(pol.act(obs, pol_info(info)))
             obs, r, terminated, truncated, info = env.step(a)
             ep.add(a, obs, r, get_ram())
-        path = ep.save(out_dir, name, seed, index, terminated, truncated, track, max_steps, extra)
+        path = ep.save(out_dir, name, seed, index, terminated, truncated, track, max_steps, ep_extra or extra)
     finally:
         if own_env:
             env.close()

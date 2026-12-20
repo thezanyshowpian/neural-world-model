@@ -14,6 +14,7 @@ from src.data.loader import find_episodes, split_report
 from src.data.sensitivity import BASELINE, action_sensitivity
 
 TARGET_HOURS, TARGET_ACTION_PCT, STAGE_WELL_PCT, STAGE_MISSING_PCT = 20.0, 5.0, 5.0, 1.0
+BRAKE_ACTION_PCT = 3.0  # iter-3 D5: brake actions 4/5/6 floor 3 %, other actions 5 %
 BASELINE_JSON = os.path.join(os.path.dirname(__file__), "baseline.json")
 PASS_DROP_DB = 0.5  # the one pass constant: full-recipe 3-seed mean drop >= 0.5 dB (user decision 2026-12-20; ratio rule dropped)
 
@@ -35,6 +36,10 @@ def drop_threshold(quick: bool) -> float:
 HEADER = ("| name | hours | frames | min action % | stage shares (day/snow/dusk/night/fog) | overtakes/h | crashes/h | "
           "brake/h | swerve/h | split ok | PSNR true | PSNR shuffled | drop dB |\n"
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+
+
+def action_target(i: int) -> float:
+    return BRAKE_ACTION_PCT if i in (4, 5, 6) else TARGET_ACTION_PCT
 
 
 def flag(ok: bool) -> str:
@@ -92,9 +97,9 @@ def report(r: dict) -> str:
              f"{flag(h >= TARGET_HOURS)}")
     el = r["episode_len"]
     L.append(f"    episode length steps: min {min(el)} / median {int(np.median(el))} / max {max(el)}")
-    L.append("[2] action histogram (target each >= 5%):")
+    L.append("[2] action histogram (target >= 5%, brakes 4/5/6 >= 3%):")
     for i, nm in enumerate(fmt.ACTION_NAMES):
-        L.append(f"    {i} {nm:<10} {r['action_pct'][i]:6.2f}%  {flag(r['action_pct'][i] >= TARGET_ACTION_PCT)}")
+        L.append(f"    {i} {nm:<10} {r['action_pct'][i]:6.2f}%  {flag(r['action_pct'][i] >= action_target(i))}")
     L.append("[3] stage share of frames (well covered >= 5%, missing < 1%):")
     for i, nm in enumerate(fmt.STAGE_NAMES):
         p = r["stage_pct"][i]

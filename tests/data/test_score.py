@@ -134,3 +134,8 @@ def test_duplicates_counted_once_and_threshold(tmp_path):
     r = collect(__import__("src.data.loader", fromlist=["x"]).find_episodes(str(tmp_path)))
     assert r["n_files"] == 3 and r["n_episodes"] == 2 and r["n_duplicates"] == 1 and r["frames"] == 80
     assert drop_threshold(True) >= 0.5
+
+
+def test_brake_action_target_is_3_percent():
+    from src.data import score
+    assert [score.action_target(i) for i in range(9)] == [5.0, 5.0, 5.0, 5.0, 3.0, 3.0, 3.0, 5.0, 5.0]

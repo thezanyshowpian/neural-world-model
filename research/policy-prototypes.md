@@ -1,4 +1,4 @@
-# Policy prototypes: coverage and key stages (ticket p1-001)
+# Policy prototypes: coverage and key stages
 
 Owner: p1-policy-coder · 2026-12-18 · Throwaway prototypes (code in `src/p1/policies/`), no game is picked here.
 
@@ -20,7 +20,7 @@ Scripted policy (pixel based): water = colour (45,50,184); jet = yellow (232,232
 | scripted_fuel | 8 | 740 (528-906) | 49 (35-60) | 1764 (1130-2350) | 608 / 3032 | 101 / 179 | 6/18 (0.50) | all 1 |
 | scripted_fast | 8 | 475 (464-511) | 32 (31-34) | 1270 (1110-1470) | 380 / 1269 | 143 / 202 | 3/18 (0.32) | all 1 |
 
-**Bridges passed: NO (not "several").** Method: an ALE reward of exactly 500 is a bridge. Other rewards seen are only 30/60/80/100 (`reward_counts` in the JSONs), so 500 is unambiguous. Validation: `project/scratch/p1-001/riverraid_bridge_validation.png` (5 frames ending at the 500 reward of scripted seed 0, step 239): the missile reaches the bridge at the top of the screen and the bridge centre section is destroyed on that frame. So 500 = bridge **destroyed**, which then opens the path; per-episode steps are in `riverraid_scripted.json` (`bridge_steps`, e.g. [239], [240,1008], [239,793]). Not validated against RAM. Result: the scripted policy destroys 1 bridge (the first one, about step 240) in every episode and a second one in 2 of 8 (steps 793 and 1008). Random play also destroys the first bridge in 4 of 8 episodes, so the first bridge is nearly free and the scripted gain is small: survival 894 vs 686 steps (about +30%); ph16 per episode 801 vs 581. Lives go 4 to 1 in ~1000 steps (first life lost at ~480 steps), i.e. it still crashes into banks and enemies after the first bridge. Fuel: the HUD gauge proxy in `fuel_gauge()` stayed constant (99) so **fuel over time is NOT measured** (needle pixel detector not valid); lives over time are in `lives_trace`. No RAM cell for fuel was found in the time available.
+**Bridges passed: NO (not "several").** Method: an ALE reward of exactly 500 is a bridge. Other rewards seen are only 30/60/80/100 (`reward_counts` in the JSONs), so 500 is unambiguous. Validation: `internal notes` (5 frames ending at the 500 reward of scripted seed 0, step 239): the missile reaches the bridge at the top of the screen and the bridge centre section is destroyed on that frame. So 500 = bridge **destroyed**, which then opens the path; per-episode steps are in `riverraid_scripted.json` (`bridge_steps`, e.g. [239], [240,1008], [239,793]). Not validated against RAM. Result: the scripted policy destroys 1 bridge (the first one, about step 240) in every episode and a second one in 2 of 8 (steps 793 and 1008). Random play also destroys the first bridge in 4 of 8 episodes, so the first bridge is nearly free and the scripted gain is small: survival 894 vs 686 steps (about +30%); ph16 per episode 801 vs 581. Lives go 4 to 1 in ~1000 steps (first life lost at ~480 steps), i.e. it still crashes into banks and enemies after the first bridge. Fuel: the HUD gauge proxy in `fuel_gauge()` stayed constant (99) so **fuel over time is NOT measured** (needle pixel detector not valid); lives over time are in `lives_trace`. No RAM cell for fuel was found in the time available.
 
 Frame strips: `riverraid_scripted_strip.png`, `riverraid_random_strip.png` (8 frames over episode 0).
 
@@ -33,7 +33,7 @@ Scripted policy (pixel based): hold FIRE (accelerate); foreground = pixels diffe
 | random_persist | 8 | 3328 (3328-3328) | 222 | 0 (0-0) | 1071 / 6617 | 200 / 774 | 9/9 (1.00) |
 | **scripted** | 8 | 3328 (3328-3328) | 222 | 15 net (1-53) | 1467 / 9261 | 275 / 1480 | 3/9 (0.37) |
 
-**NIGHT reached: YES. FOG reached: YES.** Method: palette of two fixed pixels per frame (sky at y=20,x=30; ground at y=120,x=10), logged every step (`pal_count` / `palettes` in the JSONs), rules in `stage_label()` read off the saved frames. Evidence image: `project/scratch/p1-001/enduro_scripted_palettes_first_seen.png` (first frame of each new palette, in time order; HUD odometer visible). Sequence in one episode, first step of each stage (identical in all 8 episodes and also for both random policies, see `enduro_random.json`):
+**NIGHT reached: YES. FOG reached: YES.** Method: palette of two fixed pixels per frame (sky at y=20,x=30; ground at y=120,x=10), logged every step (`pal_count` / `palettes` in the JSONs), rules in `stage_label()` read off the saved frames. Evidence image: `internal notes` (first frame of each new palette, in time order; HUD odometer visible). Sequence in one episode, first step of each stage (identical in all 8 episodes and also for both random policies, see `enduro_random.json`):
 
 | step | sky / ground | stage |
 |---|---|---|
@@ -67,21 +67,21 @@ Atlantis has the lowest scene variety (ah8 union 5-13 layouts); the extra surviv
 - `pip install pytest` was run in the repo `.venv` (pytest was missing); no repo file changed for that.
 
 ## Reproduce (from the repo root; `PY=.venv/bin/python`)
-Everything: `PY=.venv/bin/python project/scratch/p1-001/reproduce.sh` (about 1 min). Single runs write JSON, strips and palette images to `project/scratch/p1-001/`:
+Everything: `PY=.venv/bin/python internal notes` (about 1 min). Single runs write JSON, strips and palette images to `internal notes/`:
 ```
 .venv/bin/python -m src.p1.policies.run --game riverraid --policy scripted --episodes 8 --max-steps 5000
 .venv/bin/python -m src.p1.policies.run --game riverraid --policy random --episodes 8 --max-steps 5000
 .venv/bin/python -m src.p1.policies.run --game enduro --policy scripted --episodes 8 --max-steps 5000
 .venv/bin/python -m src.p1.policies.run --game atlantis --policy fire_rotation --episodes 8 --max-steps 5000
-.venv/bin/python project/scratch/p1-001/bridge_validation.py   # bridge validation frames (run from repo root)
+.venv/bin/python internal notes   # bridge validation frames (run from repo root)
 .venv/bin/python -m pytest tests/data/test_policy_prototypes.py
 ```
 Policies: `random`, `random_persist`, `scripted`, `scripted_fuel`, `scripted_fast` (River Raid), `fire_rotation` (Atlantis).
 
-## River Raid retry (p1-002)
+## River Raid retry (internal task)
 Policy `scripted_v2` = `RiverRaidV2` (src/p1/policies/riverraid_v2.py). act() uses pixels only; RAM[55] is used only for validation/metrics in run.py (and once in calibrate_fuel.py).
 - **Fuel reader** `read_fuel(obs)`: yellow needle (252,252,84), rows 179-188, cols 66-105; the black E/half/F glyphs hide parts of it, so a column needs >= 2 yellow pixels. Exact map fuel = 8*left_col - 540.5 (col c covers RAM 8*(c-68)..8*(c-68)+7, verified for RAM 0..255 by setting RAM in calibrate_fuel.py). MAE vs RAM[55] over all eval steps = 2.26 (quantisation floor 2.0), bias per RAM bin within -1.3..+0.1.
 - **Logic**: per-column clearance above the nose (water, own missile, gray bridge rows and, when fuel < refuel_thr, the depot pixels count as free), steering target = max clearance + closeness + river-run centre, a sideways-path check, and a reachability DP (40 steps, 4 rows/step scroll, jet 1 px/step with margin) that vetoes moves with no survivable path. Always fires except when flying over a depot while fuel is low. Facts measured: scroll 4 rows/agent step (UP up to 8, DOWN 0-2), missile 8 rows/step, sideways ~1.75 px/step, map is the same every game (seeds only change sticky actions).
-- **Tuning**: random search (project/scratch/p1-002/tune_random.py, logs tuning_log_round1.jsonl and tuning_log.jsonl) on seeds 100-105, top configs re-checked on 106-113; eval seeds 0-7 never used. Caveat: the map is identical for all seeds, so tuning seeds are not independent layouts. Early manual sweeps were not logged.
-- **Eval (seeds 0-7, cap 5000)**: see project/scratch/p1-002/report_tables.txt. Bridges/ep random 0.62, v1 1.25, v2 1.88 (2,2,1,2,3,1,1,3); episodes >= 900 steps: 0/8, 4/8, 6/8. All episodes end by losing all 4 lives (30 of 32 v2 deaths are enemy collisions, 2 bank, 0 fuel-out). 7 of 8 episodes lose the first life at step ~339 at the same spot after bridge 1.
+- **Tuning**: random search (internal notes, logs tuning_log_round1.jsonl and tuning_log.jsonl) on seeds 100-105, top configs re-checked on 106-113; eval seeds 0-7 never used. Caveat: the map is identical for all seeds, so tuning seeds are not independent layouts. Early manual sweeps were not logged.
+- **Eval (seeds 0-7, cap 5000)**: see internal notes. Bridges/ep random 0.62, v1 1.25, v2 1.88 (2,2,1,2,3,1,1,3); episodes >= 900 steps: 0/8, 4/8, 6/8. All episodes end by losing all 4 lives (30 of 32 v2 deaths are enemy collisions, 2 bank, 0 fuel-out). 7 of 8 episodes lose the first life at step ~339 at the same spot after bridge 1.
 - **Criteria**: mean bridges >= 3 NOT met (1.88); >= 5/8 survive 900 steps met (6/8); reader error reported. Depot refuelling works rarely (refuels/ep 0,0,0,3,2,0,0,2).

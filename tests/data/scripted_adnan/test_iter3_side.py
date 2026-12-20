@@ -1,4 +1,4 @@
-"""p1-012: side_choice flag (overtake only on the side away from the threat). Synthetic fixtures, hermetic."""
+"""internal task: side_choice flag (overtake only on the side away from the threat). Synthetic fixtures, hermetic."""
 from tests.data.scripted_adnan.test_iter2 import Cars, DAY, frame, mk, ram
 
 R = ram(v=40)

@@ -158,14 +158,14 @@ covers one cycle only (a longer race / second day was not available). The palett
 - Enduro is deterministic: `reset(seed)` changes nothing. Variety comes only from the policy, so policies MUST vary by their seed. The recorder logs the policy seed and warns on duplicate episodes (`format.content_hash`); the split and the scorer dedupe by that hash.
 - Split (D6): dedupe by content hash, stratify by policy, frozen test list in `data/splits/<name>.json` (relative paths, no absolute root), at least 30 test episodes when the data has that many (smaller datasets: warning and ~10%, at least 1 per policy).
 - Loader (D5): `context` (default 4), `max_context` (e.g. 16), `random_context=True` draws a length in 1..max_context per sample, left-padded to max_context, returns a mask tensor; `action_history=k` returns the last k actions.
-- Action sensitivity (D4): tiny CNN, 3 seeds mean +- std, test split stratified by policy. PASS = drop >= 3x the recipe-measured baseline drop AND >= 0.5 dB. Numbers are calibrated in section 8.
+- Action sensitivity (D4): tiny CNN, 3 seeds mean +- std, test split stratified by policy. PASS = full-recipe 3-seed mean drop >= 0.5 dB, absolute (ratio rule dropped by the user, 2026-12-20; baseline kept for reference only). Numbers are calibrated in section 8.
 - FUTURE work only (not built): a small learned event detector trained on RAM-labelled frames, for RAM-less recordings (keyboard play).
 
 ## 8. Calibration of the sensitivity score
 Recipe (`src/data/sensitivity.py`, fixed): ~94k-param conv net with the action as one-hot planes plus per-layer FiLM; 4 past frames in,
 residual out; batch 64, Adam 2e-3; PSNR on [0,1]; 3 seeds, mean +- std; evaluation on <= 1024 fixed windows of policy-stratified held-out
 episodes; true action vs a permutation of the test actions. Quick = 600 steps (<= 6 train / 3 test episodes, about 2 min on MPS), full = 3000
-steps (<= 16 / 6 episodes, about 10 min on MPS). Rule (D4): PASS = drop >= max(3 x baseline drop, 0.5 dB); the baseline lives in
+steps (<= 16 / 6 episodes, about 10 min on MPS). Rule (D4, final): PASS = full-recipe 3-seed mean drop >= 0.5 dB (`score.PASS_DROP_DB`); the reference baseline lives in
 `src/data/baseline.json` and is read by `score.py`.
 
 | dataset | policies (episodes) | FIRE % | recipe | PSNR true | PSNR shuffled | drop dB |
@@ -181,10 +181,8 @@ holds (about 30% / 60% of steps under random control, brake and swerve rich). Ge
 could not separate the sets; FiLM fixed that, results in `calib_quick_v0_noFiLM.json`).
 
 Findings.
-- Thresholds: full recipe PASS needs drop >= max(3 x 0.189, 0.5) = **0.567 dB**; quick recipe needs >= 0.5 dB (3 x 0.021 is below the floor).
-- The recipe separates the two sets (full: 0.19 vs 0.57 dB, 3.0x), but the action-rich set (b) lands exactly on the rule (0.566 vs 0.567:
-  by this rule it just misses). The 0.5 dB floor and the 3x factor are tight for this recipe; a richer set (more brake/swerve) or a
-  factor of 2.5 would pass it. Decision for the Lead.
+- Thresholds: full recipe PASS needs drop >= **0.50 dB** absolute (ratio rule 3x, then 2.5x, dropped on 2026-12-20); the trial-style baseline (0.189 full / 0.021 quick) is printed for reference. Quick-recipe rows use the same constant but are smoke checks.
+- The recipe separates the two sets (full: 0.19 vs 0.57 dB). Set (b) passes the absolute 0.5 dB rule with 0.066 dB margin (it had just missed the dropped 3x ratio rule: 0.566 vs 0.567).
 - Quick is a smoke indicator only: even the action-rich set only reaches 0.12 dB at 600 steps, so it can never reach the 0.5 dB floor. Use
   the full recipe for PASS/FAIL.
 - The score is dominated by what the policies do: a pure-random test episode (speed ~6, almost no motion) gives a drop of 0.00 to 0.1 dB, which

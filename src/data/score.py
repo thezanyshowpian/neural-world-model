@@ -15,7 +15,7 @@ from src.data.sensitivity import BASELINE, action_sensitivity
 
 TARGET_HOURS, TARGET_ACTION_PCT, STAGE_WELL_PCT, STAGE_MISSING_PCT = 20.0, 5.0, 5.0, 1.0
 BASELINE_JSON = os.path.join(os.path.dirname(__file__), "baseline.json")
-MIN_DROP_DB, DROP_FACTOR = 0.5, 3.0
+PASS_DROP_DB = 0.5  # the one pass constant: full-recipe 3-seed mean drop >= 0.5 dB (user decision 2026-12-20; ratio rule dropped)
 
 
 def load_baseline(quick: bool) -> float:
@@ -30,8 +30,8 @@ def load_baseline(quick: bool) -> float:
 
 
 def drop_threshold(quick: bool) -> float:
-    """PASS = drop >= 3x baseline drop AND >= 0.5 dB."""
-    return max(DROP_FACTOR * load_baseline(quick), MIN_DROP_DB)
+    """PASS = drop >= PASS_DROP_DB (absolute). The baseline is reference only. `quick` is accepted for API stability."""
+    return PASS_DROP_DB
 HEADER = ("| name | hours | frames | min action % | stage shares (day/snow/dusk/night/fog) | overtakes/h | crashes/h | "
           "brake/h | swerve/h | split ok | PSNR true | PSNR shuffled | drop dB |\n"
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -114,7 +114,7 @@ def report(r: dict) -> str:
     L.append(f"[6] action sensitivity ({s['steps']} steps x {s['n_seeds']} seeds, {s['seconds']:.0f}s, {s['n_params']} params, "
              f"{s['n_train_episodes']} train / {s['n_test_episodes']} test eps {s['test_policies']}, {s['n_eval_windows']} windows):")
     L.append(f"    PSNR true {pm(s, 'psnr_true')}, shuffled {pm(s, 'psnr_shuffled')}, drop {pm(s, 'drop_db')} dB; "
-             f"PASS needs drop >= {thr:.2f} dB (= max(3 x baseline {load_baseline(r.get('quick', True)):.2f}, 0.5))  "
+             f"PASS needs drop >= {thr:.2f} dB (absolute; trial-style baseline for reference {load_baseline(r.get('quick', True)):.2f} dB)  "
              f"{flag(s['drop_db'] >= thr)}")
     L += ["", HEADER, row(r)]
     return "\n".join(L)

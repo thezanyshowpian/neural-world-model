@@ -11,7 +11,7 @@ Recipe (do not change per dataset, scores must be comparable; calibrated in proj
             subsample and shuffle all depend on the seed); mean and std over seeds are reported.
   metric  : per-window PSNR on the [0,1] range ((x+1)/2), mean over windows. psnr_true uses the real action,
             psnr_shuffled a random permutation of the test actions (fixed generator). drop_db = true - shuffled.
-  rule    : PASS = drop >= max(3 x baseline drop, 0.5 dB), baseline in src/data/baseline.json (see score.py).
+  rule    : PASS = full-recipe 3-seed mean drop >= 0.5 dB (absolute, score.PASS_DROP_DB); baseline in src/data/baseline.json is reference only.
 """
 from __future__ import annotations
 

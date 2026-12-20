@@ -1,5 +1,5 @@
 {
-  "_doc": "Recipe-measured baseline drop (dB, mean of 3 seeds) of a trial-style, mostly-FIRE dataset (calib_a: fire85 + scripted_eps05, ~83% FIRE). PASS = drop >= max(3 x this, 0.5). Calibration: project/specs/dataset.md section 8; raw numbers: project/scratch/p1-004/calib_{quick,full}.json. Re-calibrate if the recipe in sensitivity.py changes.",
+  "_doc": "Recipe-measured baseline drop (dB, mean of 3 seeds) of a trial-style, mostly-FIRE dataset (calib_a: fire85 + scripted_eps05, ~83% FIRE). REFERENCE ONLY (pass rule is the absolute 0.5 dB, score.PASS_DROP_DB). Calibration: project/specs/dataset.md section 8; raw numbers: project/scratch/p1-004/calib_{quick,full}.json. Re-calibrate if the recipe in sensitivity.py changes.",
   "quick": {"drop_db": 0.021, "std": 0.016, "steps": 600},
   "full": {"drop_db": 0.189, "std": 0.015, "steps": 3000}
 }

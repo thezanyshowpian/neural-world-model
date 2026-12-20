@@ -1,5 +1,5 @@
 # Brief: Is there any 2025-2026 playable/interactive neural world model that covers Enduro?
-Date: 2026-12-20 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-20· team: Haiku
 
 ## Answer
 No. I found no 2025-2026 playable or interactive neural world model that covers Enduro, and no Enduro rollout video or checkpoint. The closest playable diffusion demo is a community Space Invaders model on Hugging Face, and the nearest Atari-scale work (DIAMOND, Cloning Atari Worlds) does not list Enduro.

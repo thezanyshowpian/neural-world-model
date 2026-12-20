@@ -1,11 +1,11 @@
 # Brief: Atari Enduro (ALE/Enduro-v5) RAM map
-Date: 2026-12-20 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-20· team: Haiku
 
 ## Answer
 Only partly mapped. Speed (byte 22), player x (byte 46) and the seven car slots (bytes 27-33, with y from byte 59) are supported by sources plus local tests. Day number, cars-remaining, stage (beyond byte 2 cycling) and crash state are NOT found. Sources could not be reached for the AtariAge disassembly. Sources are the OCAtari extractor and local ALE runs; AtariARI has no Enduro entry.
 
 ## Key details
-Indices are `ale.getRAM()` array indices (0-127), same as the Orchestrator's byte numbers. Tests: 60k random FIRE-biased steps (seed 1), plus an 8k replay with pixel checks; replay RAM matched 8000/8000 frames.
+Indices are `ale.getRAM()` array indices (0-127), same as the project's byte numbers. Tests: 60k random FIRE-biased steps (seed 1), plus an 8k replay with pixel checks; replay RAM matched 8000/8000 frames.
 
 | Address | Meaning | Encoding | Evidence | Conf. |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Gotchas: the reward is ±1, so -1 events are dense in random play; a day change 
 - OCAtari Enduro RAM extractor (fetched): https://github.com/k4ntz/OC_Atari/blob/master/ocatari/ram/enduro.py
 - AtariAge RAM-bits thread (403, not read): https://forums.atariage.com/topic/289360-ram-bits-info-for-atari-2600-games/
 - AtariAge Enduro port thread, cites Glurk's disassembly (not read): https://forums.atariage.com/topic/350369-enduro-ported/
-- Scripts: project/scratch/scout-ram/record.py, analyze1-3.py, pixel_check.py; traj: project/scratch/scout-ram/traj_1.npz
+- Scripts: internal notes, analyze1-3.py, pixel_check.py; traj: internal notes
 
 ## Confidence
 Med overall. Not verified: day, cars-remaining, stage mapping, crash state, Glurk disassembly, AtariARI-style labelled trajectories. Pixel checks are contrast heuristics, not a true detector.

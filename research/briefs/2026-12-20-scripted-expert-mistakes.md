@@ -1,10 +1,10 @@
 # Brief: why AdnanExpert v2 crashes, passes too few cars, under-uses brakes
-Date: 2026-12-20 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-20· team: Haiku
 
 ## Answer
 Passes follow mean speed (r = 0.87 over 32 episodes): the car runs at 25-41 px/step while target C is 40-62, and the quota push (always on) only adds +8. Of 240 crash events (speed drop >= 15), 71 are steering into a visible in-lane car, 56 braked too late, 30 had no reaction, 25 are RAM car-x errors, and 58 had no visible car (30 at night/fog/dusk). Brake actions are rare because the only deliberate brake cycle needs v >= C-6 (true on 1-45% of steps) and the governor's +4 overspeed margin is always on.
 
-## Key details (cause table; episode/step examples; strips in project/scratch/m1-2/mistakes/)
+## Key details (cause table; episode/step examples; strips in internal notes/)
 | cause | count | evidence (seed, step) | suggested fix |
 |---|---|---|---|
 | steer into visible car (overtake/lane-keep) | 71 | 7100-841, 7100-3247, 7101-524 | no steer toward |dx| < G+8 with 10 px margin |
@@ -25,7 +25,7 @@ Overlaps: boxed-in (both sides blocked at t-2) 53 of 240; follow mode 63; v 29-3
 ## Sources
 - Recordings: data/adnan/scripted_v2/adnan_expert/ (npz, research/dataset.md); replay bit-exact vs stored actions (32/32).
 - Code: src/data/policies/scripted/adnan/policy.py (_need_brake, rule 6 +4 margin, governor), perception.py (cars_from_ram bit-16 correction).
-- Scripts: project/scratch/scripted-mistakes/ (replay.py, pixcrash.py, xcal.py, closing.py, boxed.py).
+- Scripts: internal notes/ (replay.py, pixcrash.py, xcal.py, closing.py, boxed.py).
 
 ## Confidence
 Medium. Verified: replay, crash counts, closing fit, brake shares, speed vs target, boxed/quota shares. Not verified: per-step decision trace for the 71/56/30 buckets (inferred from actions and flags); blob detection misses dark cars (night RAM error likely undercounted).

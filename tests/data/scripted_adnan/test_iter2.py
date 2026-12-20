@@ -1,4 +1,4 @@
-"""Iteration-2 changes (ticket p1-010), one synthetic RAM/obs fixture test per change. Hermetic: no tuned file, no data/, no runs/."""
+"""Iteration-2 changes, one synthetic RAM/obs fixture test per change. Hermetic: no tuned file, no data/, no runs/."""
 import numpy as np
 
 import src.data.policies.scripted.adnan.policy as pol_mod

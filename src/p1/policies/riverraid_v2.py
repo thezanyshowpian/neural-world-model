@@ -1,8 +1,8 @@
-"""River Raid scripted policy v2 (ticket p1-002). act() uses pixels only.
+"""River Raid scripted policy v2. act() uses pixels only.
 
 Pieces
 - read_fuel(obs): fuel (0..255, same units as RAM[55]) from the yellow HUD needle (252,252,84),
-  rows 179-188, 2 px wide, linear map fuel = 8*left_col - 540.5 (exact, project/scratch/p1-002/calibrate_fuel.py).
+  rows 179-188, 2 px wide, linear map fuel = 8*left_col - 540.5 (exact, internal notes).
 - clearance: for every column the number of rows above the jet nose that are water (the jet's own
   missile and, when wanted, the fuel depot count as free). A column window as wide as the jet
   is "clear" for the min clearance of its columns. The policy picks the target x that maximises
@@ -83,7 +83,7 @@ def depot_boxes(pink: np.ndarray, gap: int = 3, min_px: int = 6):
 class RiverRaidV2(Policy):
     name = "riverraid_v2"
 
-    # Defaults = best of the random search on tuning seeds 100-105 (project/scratch/p1-002/tuning_log.jsonl),
+    # Defaults = best of the random search on tuning seeds 100-105 (internal notes),
     # re-checked on held-out tuning seeds 106-113 (mean bridges 2.1). Not tuned on eval seeds 0-7.
     def __init__(self, hw: int = 6, dead: int = 3, lam: float = 2.0, centre_w: float = 1.0,
                  look: int = 110, refuel_thr: float = 200.0, depot_w: float = 1.5, speed: int = 0,

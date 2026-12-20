@@ -1,4 +1,4 @@
-# Placeholder-network speed benchmark (p3-001)
+# Placeholder-network speed benchmark (internal task)
 
 Random-weight DIAMOND-style U-Net denoisers, batch 1, 64x64, K=4 context frames (15 input ch),
 18 actions. No training. Sizes `xs s m l xl` (about 1/3/10/25/50 M params; actuals printed by the harness).
@@ -32,7 +32,7 @@ conv_in(15->base); levels at 64/32/16/8 with channels base*mults; `blocks` ResBl
 cond = MLP(random Fourier features of log(sigma)/4) + action embedding); self-attention only at the lowest
 level(s) and in the middle block.
 
-# Setup, tuning sweep and full-step timing (p3-003, M0-5)
+# Setup, tuning sweep and full-step timing (internal task, M0-5)
 
 ## Environment (Mac, one command)
 From the repo root (Python 3.13, pip only; pins in `requirements.txt`: torch 2.16.0, numpy, pytest):
@@ -42,7 +42,7 @@ From the repo root (Python 3.13, pip only; pins in `requirements.txt`: torch 2.1
 Then use `.venv/bin/python` everywhere (tests: `.venv/bin/python -m pytest tests/runtime -q`, CPU, a few seconds).
 
 ## CLIs (all write JSON + sibling CSV via `--out`; failures are recorded per row, never abort)
-Baseline forward-only (p3-001):
+Baseline forward-only (internal task):
 
     .venv/bin/python -m src.runtime.bench.run --device mps --dtypes fp32 fp16 --sizes all --iters 200 --warmup 30 --out runs/m0-bench/mac_mps.json
 
@@ -72,6 +72,6 @@ proportions and the first for FPS.
 torch is preinstalled (2.11.0+cu130 at M0): do NOT pip install; Mac (2.16.0) and T4 torch versions differ.
 `runs/m0-tune/kernel/` holds `kernel-metadata.json` (private, GPU on, internet off) and `main.py`, which embeds the
 flattened bench + optim sources (base64), runs `tune.py` and `step_bench.py` with `--variants all`, and writes
-`/kaggle/working/out/t4_tune.{json,csv}` and `t4_step.{json,csv}`. Regenerate it (after p3-002 merges, so the real
+`/kaggle/working/out/t4_tune.{json,csv}` and `t4_step.{json,csv}`. Regenerate it (after internal task merges, so the real
 `variants.py` is embedded) with `.venv/bin/python runs/m0-tune/build_kernel.py`. The sources are flat-importable:
 the files try the package import first, then fall back to `from run import ...` / `from variants import ...`.

@@ -1,5 +1,5 @@
 # Brief: Does a playable/interactive world model of Atari Atlantis (ALE/Atlantis-v5) already exist?
-Date: 2026-12-18 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-18· team: Haiku
 
 ## Answer
 Verdict: **novel for Atlantis specifically; weak prior art overall.** I found no playable, interactive or rollout-video world model of Atlantis from DIAMOND, GameNGen-style work, Genie, IRIS, STORM, Claws, forks, HF, or YouTube. Atlantis is not one of the 26 Atari-100k games, so none of the standard world-model papers evaluate it; the generic "Atari diffusion world model" category is taken (DIAMOND, NeurIPS 2024). Absence was checked with limited search, so treat "novel" as provisional.

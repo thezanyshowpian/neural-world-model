@@ -1,5 +1,5 @@
 # Brief: basic ALE properties of River Raid, Enduro, Atlantis
-Date: 2026-12-18 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-18· team: Haiku
 
 ## Answer
 All three are discrete action spaces (Riverraid 18, Enduro 9, Atlantis 4 minimal actions) with 210x160x3 RGB observations. Random play dies fast in River Raid (~690 agent steps, ~46 s at 60 Hz) and Atlantis (~1,230 steps, ~82 s), while Enduro always ends at exactly 3,328 steps (13,312 raw frames, ~222 s) with score 0, so its random-play episodes have no variance. Period-2 sprite flicker is present in raw frames for all three; a 2-frame max-pool removes most of it (cluster metric 72%→0.9% River Raid, 38%→2.7% Enduro, 70%→0% Atlantis).
@@ -22,12 +22,12 @@ All three are discrete action spaces (Riverraid 18, Enduro 9, Atlantis 4 minimal
 - Sticky 0.25, frameskip 4 are the v5 defaults (confirmed on ale.farama.org pages).
 
 ## Method
-Script and outputs: project/scratch/ale-checks/ (ale_checks.py, flicker2.py, enduro_check.py, *.json, *.png). Flicker: frameskip=1, sticky=0, 2000 random-action raw frames (seed 0). *Metric: a pixel is "isolated" if it differs from both neighbours t-1 and t+1 while those two agree; a frame counts if ≥6 isolated pixels fall in one 4x4 window (sprite-sized). The max-pool variant applies the same metric to max(f[t-1], f[t]). Survival: v5 defaults, 5 seeds, uniform random actions, cap 27000 agent steps (never reached).
+Script and outputs: internal notes/ (ale_checks.py, flicker2.py, enduro_check.py, *.json, *.png). Flicker: frameskip=1, sticky=0, 2000 random-action raw frames (seed 0). *Metric: a pixel is "isolated" if it differs from both neighbours t-1 and t+1 while those two agree; a frame counts if ≥6 isolated pixels fall in one 4x4 window (sprite-sized). The max-pool variant applies the same metric to max(f[t-1], f[t]). Survival: v5 defaults, 5 seeds, uniform random actions, cap 27000 agent steps (never reached).
 
 ## Sources
 - Riverraid v5 docs (frameskip 4, sticky 0.25, Discrete(18), reward/termination): https://ale.farama.org/environments/riverraid/
 - Enduro v5 docs (frameskip 4, sticky 0.25, Discrete(9), day/overtake rule): https://ale.farama.org/environments/enduro/
-- Measurements: local runs with gymnasium 1.4.0, ale-py 0.12.1 (scripts in project/scratch/ale-checks/).
+- Measurements: local runs with gymnasium 1.4.0, ale-py 0.12.1 (scripts in internal notes/).
 - Atlantis docs not fetched; its numbers are measured only.
 
 ## Confidence

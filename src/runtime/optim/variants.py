@@ -1,7 +1,7 @@
-"""Speed variants of the placeholder denoiser (p3-002).
+"""Speed variants of the placeholder denoiser (internal task).
 
 A variant is a '+'-joined string of toggles, e.g. "eager", "channels_last", "compile_ro+channels_last".
-Contract (p3-003 imports this; do not change signatures without telling the Lead):
+Contract (internal task imports this; do not change signatures without telling the Lead):
 
     build(size, device, dtype="fp32", variant="eager") -> Built
 

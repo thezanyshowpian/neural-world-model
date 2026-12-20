@@ -1,4 +1,4 @@
-"""Knob definitions of Adnan's scripted Enduro expert (spec: project/proposals/2026-12-20-scripted-expert.md,
+"""Knob definitions of Adnan's scripted Enduro expert (spec: internal notes,
 section USER DECISIONS D3-D5). This file is the shared INTERFACE of the policy and the tuner; edit by ticket only.
 
 Ranges: PERSONALITIES (starting ranges from the user decision). After tuning, `tuned_ranges.json` (next to this file,

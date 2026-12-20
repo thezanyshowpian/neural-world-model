@@ -1,4 +1,4 @@
-"""Smoke test for the p1-001 policy prototypes: 1 short episode per game."""
+"""Smoke test for the internal task policy prototypes: 1 short episode per game."""
 import numpy as np
 import pytest
 

@@ -1,6 +1,6 @@
 # Dataset spec: Enduro M1 episodes (version 2; version 1 files remain readable)
 
-Decisions D1-D6 of project/proposals/2026-12-20-m1-tools.md are binding (user, 2026-12-20).
+Decisions D1-D6 of internal notes are binding (user, 2026-12-20).
 
 Owner: P1 (p1-data-lead). Consumers: all M1 teammates (record), P2 (loader), P4 (test split).
 Code contract: `src/data/format.py` (constants, resize, writer, reader, validator). Everyone
@@ -103,8 +103,8 @@ Crash cue: in Enduro the player sprite sits lower on screen the slower the car g
 
 ### 6.2 Validation (8 real episodes, 26 624 steps, ALE v5 settings of section 1, 3328 steps each = a full Enduro race)
 Episodes: random x2, random_persist4 x2, enduro_scripted x2, enduro_scripted_wander (0.02) x2. Ground truth only from the emulator, collected by
-`project/scratch/p1-004/gen_episodes.py` and compared by `project/scratch/p1-004/validate.py` (results: `validation.json`, crash frame
-strips in `project/scratch/p1-004/strips/`). Matching: one-to-one, +-3 steps.
+`internal notes` and compared by `internal notes` (results: `validation.json`, crash frame
+strips in `internal notes/`). Matching: one-to-one, +-3 steps.
 | detector | ground truth | GT count | detected | true pos. | precision | recall |
 |---|---|---|---|---|---|---|
 | overtakes | ALE reward > 0 (it is the emulator's own count of cars passed) | 349 | 349 | 349 | 1.00 | 1.00 (trivial) |
@@ -125,13 +125,13 @@ random_persist4 791/488/414.
 | braking | actions (fallback) | same | 121 | 428 | 73 | 0.17 | 0.60 |
 | swerving | ram | native sprite x >= 2 px net / 4 steps (independent of RAM) | 2781 | 1328 | 1225 | 0.92 | 0.44 |
 | swerving | actions (fallback) | same | 2781 | 1196 | 995 | 0.83 | 0.36 |
-The RAM swerve detector is better than the key-held fallback on both precision and recall. Files: `project/scratch/p1-004/validation.json`.
+The RAM swerve detector is better than the key-held fallback on both precision and recall. Files: `internal notes`.
 
 ### 6.4 Stage label (palette) vs RAM (D2)
 RAM byte 2 is the position in the day cycle: it changes only at the segment boundaries (steps 767, 1279, 1535, 1791, 2303, 2815 of
 the 3328-step race). Value to stage: 192 day, 14 snow, 208 day (then dusk), 224 dusk, 0 night, 2 fog (the night value 0 occurs twice).
 Palette stage code (`format.stage_code`, from the native sky/ground pixels) agrees with this RAM rule on **26 080 / 26 632 frames = 97.9 %**
-(8 real episodes, every episode 97.93 %; `project/scratch/p1-004/stage_vs_ram.json`, rule in `stage_ram.py`). All disagreement is one
+(8 real episodes, every episode 97.93 %; `internal notes`, rule in `stage_ram.py`). All disagreement is one
 window: the palette turns to dusk at step 1472 while RAM byte 2 only flips to 224 at step 1536 (64 frames per episode; it is a late
 RAM flag, not a palette error, because the sky is visibly dusk), plus one frame at each other boundary (RAM flips one step after the
 palette). Caveat: Enduro is deterministic and every episode ends at 3328 steps, so all 8 episodes walk through the same cycle; the check
@@ -176,7 +176,7 @@ steps (<= 16 / 6 episodes, about 10 min on MPS). Rule (D4, final): PASS = full-r
 | (b) action-rich | same | 52.7 | full | 38.80 +- 0.42 | 38.23 +- 0.42 | **0.566 +- 0.046** |
 (a) fire85 = FIRE 85% of steps held 5-30 steps, the rest uniform over the other 8 actions held 1-3; scripted_eps05 = EnduroScripted with 5% uniform
 random actions. (b) wander15 = EnduroScripted(wander=0.15); mix03/mix06 = EnduroScripted that hands control to random_persist4 for geometric
-holds (about 30% / 60% of steps under random control, brake and swerve rich). Generator: `project/scratch/p1-004/gen_v2.py`, runner
+holds (about 30% / 60% of steps under random control, brake and swerve rich). Generator: `internal notes`, runner
 `calibrate.py`, raw numbers `calib_quick.json` / `calib_full.json` (an earlier recipe without FiLM gave 0.00 dB on set (b) at 600 steps and
 could not separate the sets; FiLM fixed that, results in `calib_quick_v0_noFiLM.json`).
 

@@ -24,5 +24,5 @@ Dim-stage margin 0 px, night braking factor 1.15, pixels for car positions by da
 ## Where to look
 - Driver code and README: `src/data/policies/scripted/adnan/` (README.md)
 - Scoreboard row: `research/m1-scoreboard.md` (adnan_expert_v4)
-- Full score output: `project/scratch/m1-2/score_v4.md`, replay numbers `project/scratch/m1-2/iter3-results.md`
+- Full score output: `internal notes`, replay numbers `internal notes`
 - Data (not in git): `data/adnan/scripted_v4/`

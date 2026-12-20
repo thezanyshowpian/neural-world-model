@@ -1,4 +1,4 @@
-"""Iteration flag + dim-stage knobs (ticket p1-011). Synthetic fixtures like test_iter2.py; the regression test replays
+"""Iteration flag + dim-stage knobs. Synthetic fixtures like test_iter2.py; the regression test replays
 3 stored iteration-2 episodes (fixture iter2_regression.npz, first 1500 actions each) through the real ALE env."""
 import os
 

@@ -1,5 +1,5 @@
 # Brief: Which ALE games lack a published (showcased) world model?
-Date: 2026-12-18 · Requested by: Orchestrator · Scout model: Opus (p1-data-lead acting as scout)
+Date: 2026-12-18· team: Opus (p1-data-lead acting as scout)
 
 ## Answer
 Five candidates with no showcased game-specific world model found: Skiing, Bowling, Enduro, Atlantis, Tennis. All are in the Atari-57 suite, so Dreamer-style RL papers have trained latent world models on them (weak prior art); none has a published playable or showcased pixel/diffusion model. Space Invaders was dropped because Oh et al. 2015 showcased action-conditional predictions for it.

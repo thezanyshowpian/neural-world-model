@@ -76,7 +76,7 @@ def ram_player_x(raw: np.ndarray) -> np.ndarray:
 
 def ram_crashes(speed: np.ndarray) -> list[int]:
     """Speed falls >= CRASH_DROP in one step. A fall on the FINAL step of the series is excluded: it is the RAM reset at the
-    end of an episode (speed -> 0; 29 of the 269 iter-1 'crashes', p1-008 probe), not a collision."""
+    end of an episode (speed -> 0; 29 of the 269 iter-1 'crashes', internal task probe), not a collision."""
     d = np.diff(speed.astype(np.int64))
     idx = [int(i) for i in np.nonzero(d <= -CRASH_DROP)[0]]
     return [i for i in idx if i != len(d) - 1]

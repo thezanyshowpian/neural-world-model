@@ -1,5 +1,5 @@
 # Brief: What is "Cloning Atari Worlds" (arXiv 2612.13841), and is it a playable Enduro world model?
-Date: 2026-12-20 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-20· team: Haiku
 
 ## Answer
 Not a diffusion model and not an Enduro model. "Cloning Atari Worlds: Learning Games in the Weights" (Claws; Xia, Naderi, Lu, Chen, UC Davis) is a neural Transformer dynamics model plus a per-pixel renderer, trained on 26 Atari games. Enduro is not in the paper: a full-HTML text search returned 0 hits for "Enduro". It does not constitute an Enduro world model, and the paper gives no FPS or real-time numbers. Code is "soon" per the project page, and no weights are linked.

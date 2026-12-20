@@ -1,4 +1,4 @@
-"""Tests for RiverRaidV2 (ticket p1-002): fuel reader sanity and a short episode smoke test."""
+"""Tests for RiverRaidV2: fuel reader sanity and a short episode smoke test."""
 import numpy as np
 import pytest
 

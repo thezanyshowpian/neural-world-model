@@ -5,3 +5,7 @@ torch==2.16.0
 numpy==2.5.5
 pytest==9.2.0
 pygame==2.6.1
+# M1-2 scripted-expert tuning (Optuna TPE; importances need scikit-learn + scipy)
+optuna==4.5.0
+scikit-learn==1.10.0
+scipy==1.18.1

@@ -1,4 +1,4 @@
-"""AdnanExpert: scripted Enduro expert. ITERATION 3 = FINAL (defaults xm=0, night_brake=1.15; README.md next to this file). Logic of iteration 2 + iteration flag; iter-1 data is not reproducible with this version. v2 (spec: project/proposals/2026-12-20-scripted-expert.md, USER DECISIONS
+"""AdnanExpert: scripted Enduro expert. ITERATION 3 = FINAL (defaults xm=0, night_brake=1.15; README.md next to this file). Logic of iteration 2 + iteration flag; iter-1 data is not reproducible with this version. v2 (spec: internal notes, USER DECISIONS
 D3 rules, D4 knobs, D5 mistakes, D6 governor). Perception: perception.py.
 
 Defaults the spec left open (all documented here):
@@ -30,7 +30,7 @@ Defaults the spec left open (all documented here):
 - Governor (D6): rolling window 3328 own actions, active after 300 steps; share < 6% biases among EQUIVALENT actions:
   FIRE vs NOOP in the speed band, 7/8 vs 2/3 when steering, 4 vs 5/6 when braking (only when the steer is optional),
   harmless "wander" steers in cruise, deliberate speed overshoot (brake cycles) when 4/5/6 are under-represented.
-ITERATION 2 (ticket p1-010; probe: project/scratch/m1-2/probe/report.md). All thresholds are relative to G_eff:
+ITERATION 2 (internal task; probe: internal notes). All thresholds are relative to G_eff:
 - G_eff = max(G + W0, CONTACT + 2): real contact is |dx| < CONTACT = 18 px (blob x) and d < DC = 12 rows (not d-3).
 - Time to contact ttc = (d - DC) / closing, closing = max(observed mean decrease of the nearest threat's d over 3 steps,
   prior 0.185 v - 4.7, 1.0). Brake (v > 8) when ttc < 6 in ANY branch (emergency), in boxed/follow regardless of v (iter 1
@@ -47,10 +47,10 @@ ITERATION 2 (ticket p1-010; probe: project/scratch/m1-2/probe/report.md). All th
   free), always followed by FIRE. Braking at v <= 8 is free (probe: 63/63 cases delta 0), so taps there are cost-free; safety brakes
   still never fire at v <= 8. The +4 overshoot only when a brake deficit is on and v >= 0.9 V* and v >= 20; cruise brake cycle gate v >= 20.
 - epsilon: class attribute `epsilon` = 0.0, hard cap 0.05, counted in describe()["random_steps"].
-ITERATION 3 (ticket p1-011): constructor flags `iteration` (3), `xm`, `night_brake`, `side_choice`. Explicit arg wins; None resolves
+ITERATION 3: constructor flags `iteration` (3), `xm`, `night_brake`, `side_choice`. Explicit arg wins; None resolves
 from ITER_DEFAULTS[iteration] (edit that dict to change defaults). `xm` (px) is the dim-stage margin of the auto-perception
 threat/block tests; `night_brake` is bool or float: True -> L multiplier 1.3, False/0/<=1.0 -> off, float m > 1 -> multiplier m
-(self.night_brake stays a bool = "brake 2 rows earlier", self.night_mult is the multiplier). `side_choice` (p1-012): overtake only on the side away from the threat (|ndx| >= 4), else hold/brake.
+(self.night_brake stays a bool = "brake 2 rows earlier", self.night_mult is the multiplier). `side_choice` (internal task): overtake only on the side away from the threat (|ndx| >= 4), else hold/brake.
 iteration=2 reproduces the stored v3 data (xm 10, night_brake True). ITERATION 3 IS FINAL: defaults xm=0, night_brake=1.15 (L x1.15 at dim stages), ot_margin=-6, side_choice off, existing tuned_ranges.json (no re-tune); recorded as data/adnan/scripted_v4.
 """
 from __future__ import annotations
@@ -375,7 +375,7 @@ class AdnanExpert:
                 # ---- rule 3: overtake
                 if self.ot_dir == 0:
                     if self.side_choice and abs(ndx) >= 4:
-                        # p1-012: only overtake on the side away from the threat; if it is not free, hold like follow/brake
+                        # internal task: only overtake on the side away from the threat; if it is not free, hold like follow/brake
                         if (fl if ndx >= 4 else fr) >= 0:
                             self.ot_dir = -1 if ndx >= 4 else 1
                         else:

@@ -1,4 +1,4 @@
-"""Optuna tuner for AdnanExpert (ticket p1-007; iteration 2: p1-009; spec: project/proposals/2026-12-20-scripted-expert-iter2.md,
+"""Optuna tuner for AdnanExpert (internal task; iteration 2: internal task; spec: internal notes,
 section USER DECISIONS 2, 3, 4, 6).
 
 One study per personality (TPE, multivariate, median pruner, sqlite, resumable). Studies are named by a --tag (default "iter2"):

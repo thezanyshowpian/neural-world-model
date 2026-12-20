@@ -1,5 +1,5 @@
 # Brief: Is a River Raid (ALE/Riverraid-v5) world model already taken?
-Date: 2026-12-18 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-18
 
 ## Answer
 Verdict: **weak prior art**. I found no neural, diffusion, or playable learned world model of River Raid. The only learned River Raid world model is a non-neural program-extraction paper (FAE, 2025), which is an academic prior art to cite, not a taken niche. River Raid is absent from the Atari 100k 26-game set used by SimPLe, IRIS, DIAMOND and most successors, so no published DIAMOND/IRIS/STORM rollout videos for it were found.

@@ -1,7 +1,7 @@
 # Game choice: Enduro vs River Raid
 
-For the user and teammates. Written by the Orchestrator on 2026-12-18. **This file does not pick the game.**
-Sources: specs/game-finalists.md, specs/policy-prototypes.md (p1-001, p1-002), and the briefs in
+For the user and teammates. Written by the team on 2026-12-18. **This file does not pick the game.**
+Sources: specs/game-finalists.md, specs/policy-prototypes.md (internal task, internal task), and the briefs in
 research/briefs/ (novelty-enduro, novelty-riverraid, ale-checks, riverraid-mechanics). Every number
 below was measured with ALE 0.12.1 using v5 defaults (frameskip 4, sticky actions 0.25). One agent
 step is 4 frames, about 1/15 s, so 900 steps is about 60 s.
@@ -32,7 +32,7 @@ step is 4 frames, about 1/15 s, so 900 steps is about 60 s.
 
 ## 3. Policy and data collection
 - **Enduro:** data collection is already easy. Every episode lasts 222 s and covers every day-1 stage. What is missing is day 2+ and longer sessions. Reaching them needs a policy that passes 200 cars on day 1. The current best nets about 20 per 2500 steps, so this is a big jump.
-- **River Raid (p1-002 retry, attempt 2 of 3, partial):** survival passes (6 of 8 episodes ≥ 60 s). Bridges fail (mean 1.88 against the target of 3). Fuel coverage is now measured: v2's minimum fuel is 44/255 and it spends 1.2% of the time below 25%. Refuels per episode were 0,0,0,3,2,0,0,2. With v2, a dataset would show the first 1-3 river sections many times over. One retry is left, aimed at the ship-crossing deaths after bridge 1.
+- **River Raid (internal task retry, attempt 2 of 3, partial):** survival passes (6 of 8 episodes ≥ 60 s). Bridges fail (mean 1.88 against the target of 3). Fuel coverage is now measured: v2's minimum fuel is 44/255 and it spends 1.2% of the time below 25%. Refuels per episode were 0,0,0,3,2,0,0,2. With v2, a dataset would show the first 1-3 river sections many times over. One retry is left, aimed at the ship-crossing deaths after bridge 1.
 
 ## 4. What a 60 s coherence test would contain
 - **Enduro:** a 900-step window of road driving with traffic. A window starting at step 0 is all day/snow. To test the hard parts (the dusk sky gradient, night with only lights visible, fog), windows must start mid-episode, for example at step 1700 for night or 2200 for fog. Things to watch: the odometer and cars-left counter staying consistent, cars not vanishing or duplicating, and the palette changing at the right time.

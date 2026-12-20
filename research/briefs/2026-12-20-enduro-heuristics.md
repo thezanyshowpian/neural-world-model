@@ -1,12 +1,12 @@
 # Brief: What driving heuristics make a strong Enduro player or scripted agent?
-Date: 2026-12-20 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-20
 
 ## Answer
 Published guidance says avoid collisions above all (a hit stops you and several cars pass), keep to the rail where traffic is thin, dodge through the biggest gap, and slow down in fog or at night. No scripted Enduro agent or RAM map was found. Sources do not give day length in time, the collision speed loss, or the weather schedule.
 
 ## Key details
 - Quota: day 1 = 200 passes, later days = 300; missing it at daybreak ends the game. [ALE page, AtariAge manual]
-- Local probe (3 seeds): noop, fire, random, and steer-random all end at exactly 3328 agent steps. Fire-only passes 8 cars. Day 1 looks clock-driven, so the 200 quota is far off. Script: project/scratch/scout-heur/policy_probe.py.
+- Local probe (3 seeds): noop, fire, random, and steer-random all end at exactly 3328 agent steps. Fire-only passes 8 cars. Day 1 looks clock-driven, so the 200 quota is far off. Script: internal notes.
 - Collisions: hitting a car is "the worst thing"; speed drops to zero and ~5-6 cars pass you. If forced, hit the rail. [GameFAQs Sec. 5-6]
 - Lanes: centre gives dodge room; rail side is sparse; start fast while traffic is thin. [GameFAQs Sec. 6]
 - Throttle: hold FIRE to accelerate. Sources conflict on release: manual says speed is kept; FAQ says the car drifts. Pull back = brake (manual). [AtariAge manual, GameFAQs]

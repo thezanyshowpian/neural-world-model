@@ -1,5 +1,5 @@
 # Brief: Does a playable Enduro world model already exist, and how prominent is Enduro in world-model papers?
-Date: 2026-12-18 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-18
 
 ## Answer
 Verdict: **novel as a playable diffusion/neural world model of Enduro; weak prior art only.** I found no playable or interactive world model of Enduro (diffusion, transformer, or hobby demo), and no Enduro rollout videos. Enduro is absent from the Atari 100k benchmark (DIAMOND, IRIS, STORM, TWM, SimPLe all use the 26-game set) but appears in the Atari-55/57 suites used by DreamerV2/V3-family papers, and in one 2021 student VAE project.

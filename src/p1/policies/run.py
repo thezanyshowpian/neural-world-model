@@ -17,7 +17,7 @@ import numpy as np
 from .metrics import ahash8, phash16
 
 GAMES = {"riverraid": "ALE/Riverraid-v5", "enduro": "ALE/Enduro-v5", "atlantis": "ALE/Atlantis-v5"}
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "..", "project", "scratch", "p1-001")
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "..", "project", "scratch", "internal task")
 
 
 def make_policy(game: str, name: str, n_actions: int):

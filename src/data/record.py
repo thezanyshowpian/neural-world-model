@@ -23,7 +23,7 @@ PLAY_KEYS = {  # action index -> tuple of pygame key names held together
 
 # RAM bytes stored per frame when recording through ALE (human --play has none).
 RAM_SPEED = 22     # speed byte
-RAM_PLAYER_X = 46  # player x offset from road centre, signed int8 stored as uint8 (project/scratch/p1-003):
+RAM_PLAYER_X = 46  # player x offset from road centre, signed int8 stored as uint8 (internal notes):
 #                    screen_x = 85.09 - 0.571 * int8(ram[46]); corr 0.997 with the player car's pixel x,
 #                    99.8% of frames within 2 px (EnduroScripted.player_x itself is traffic-polluted: 87% within 3 px)
 

@@ -1,4 +1,4 @@
-"""fp16-vs-fp32 investigation for the placeholder U-Net (p3-002).
+"""fp16-vs-fp32 investigation for the placeholder U-Net (internal task).
 
   python -m src.runtime.optim.fp16_probe --device mps --sizes s m --out runs/fp16_probe.json
 

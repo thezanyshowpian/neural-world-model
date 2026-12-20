@@ -1,5 +1,5 @@
 """Perception for AdnanExpert: RAM self-state + RAM car slots (+ optional pixel refinement of car x) + palette stage.
-Formulas validated by the Lead (see project/tickets/p1/p1-006.md): px = 85.09 - 0.571*int8(r[46]);
+Formulas validated by the Lead (see internal notes): px = 85.09 - 0.571*int8(r[46]);
 car slot i = byte r[27+i], ACTIVE iff nonzero and bit 16; OCAtari y/x formulas; PLAYER_Y = 143."""
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def cars_from_ram(r):
             else:
                 x = int((6498 - 23 * y) / 60 + drift)
             if not (s & 16):
-                # FINDING (p1-006): cars whose byte has bit 16 CLEAR (134/135/166/167/198/230/231, ~35% of car-steps)
+                # FINDING (internal task): cars whose byte has bit 16 CLEAR (134/135/166/167/198/230/231, ~35% of car-steps)
                 # are real cars but the OCAtari x is off by a constant: measured (single-blob frames, 3 seeds) median
                 # +19.5..+26.5 px for even bytes, -16.5..-21.5 px for odd bytes (p10/p90 within ~+-4 px).
                 x += 22 if not (s & 1) else -19
@@ -73,7 +73,7 @@ def pixel_car_x(obs, y: int, x_ram_centre: float) -> float:
     if not ok.any():
         return x_ram_centre
     c = 0.5 * (st[ok] + en[ok])
-    return float(c[np.argmin(np.abs(c - x_ram_centre))])  # vectorised, identical result to the iter-1 loop (p1-008 probe)
+    return float(c[np.argmin(np.abs(c - x_ram_centre))])  # vectorised, identical result to the iter-1 loop (internal task probe)
 
 
 ROAD_ROW = 144

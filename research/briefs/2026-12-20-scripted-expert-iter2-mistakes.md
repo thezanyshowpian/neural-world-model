@@ -1,5 +1,5 @@
 # Brief: why AdnanExpert iter 2 is slower than iter 1, and what drives its crashes and stalls
-Date: 2026-12-20 · Requested by: Orchestrator · Scout model: Haiku
+Date: 2026-12-20
 
 ## Answer
 Iteration 2 is slower mainly because of dim-stage (dusk/night/fog) changes: a 10 px margin on the threat and block windows (XM) and the night brake (L x1.3, TTC +2 rows). Replaying all 120 stored seeds with the current code (120/120 exact action match) gives median passes 106 by default, 138 without XM (paired +27), 138.5 without night brake (+17.5), and 171 with perception="ram" plus night_brake=False. Day/snow passes do not change. Blob pixel x does not cost passes (removing it: -1.5 median), so the "~25 passes" was the XM margin, which perception="ram" also switches off. 76% of the 620 remaining crashes happen during an overtake, and the overtake-brake knob ot_margin is a direct crash-versus-passes trade-off.
@@ -16,11 +16,11 @@ Iteration 2 is slower mainly because of dim-stage (dusk/night/fog) changes: a 10
 - Fixes (expected gain from replay): (1) XM and night_brake off or smaller: +17 to +27 passes, +0.5 crashes/run (decision for the user). (2) Choose the overtake side away from the threat and never through its dx; if it is blocked, follow or brake. Not replayed, needs a Coder change, up to 158 crashes. (3) ot_margin: keep -6 unless crashes are the constraint. (4) Pixel x: removing it gives 4.7 vs 5.2 crashes/run at equal passes, so it may add crashes (not separated).
 
 ## Sources
-- Replays (exact reproduction, 120 seeds, tracer patch on current policy.py): project/scratch/iter2-mistakes/replay.py, tracer.py, ablate.py, ablation_summary.json, analysis2.py, crash_iter2.py, stage_passes.py.
-- Stored budget: project/scratch/iter2-mistakes/budget.py, budget2.py, budget3.py, budget.json.
+- Replays (exact reproduction, 120 seeds, tracer patch on current policy.py): internal notes, tracer.py, ablate.py, ablation_summary.json, analysis2.py, crash_iter2.py, stage_passes.py.
+- Stored budget: internal notes, budget2.py, budget3.py, budget.json.
 - Data: data/adnan/scripted_v3/adnan_expert/ and data/adnan/scripted_v2/adnan_expert/ (research/dataset.md).
 - Code: src/data/policies/scripted/adnan/policy.py (_decide, _need_brake, ot_margin, XM), perception.py (pixel_car_x, PIX_MAXDEV).
-- Context: project/scratch/m1-2/iter2-results.md, project/scratch/m1-2/probe/report.md.
+- Context: internal notes, internal notes.
 
 ## Confidence
 High for the replay ablations (reproduction exact; paired on 120 seeds). Medium for crash classes (classifier heuristics) and the budget (bookkeeping). Low for the racer hypothesis and the fix gains. Not verified: the blob phantom-car mechanism (band reaches player rows, PIX_MAXDEV = 99); whether the ramp-after-brake cost (1.8 -> 7.7) is real; no PNG strips were made.

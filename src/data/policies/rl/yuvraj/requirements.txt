@@ -1,0 +1,6 @@
+# Extra packages for this track (the shared requirements.txt does not include them).
+# On Kaggle torch is preinstalled: install only these.
+ale-py==0.12.1
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+pillow

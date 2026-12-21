@@ -39,3 +39,15 @@ Run on Kaggle: `uv run run_on_kaggle.py --nets` once (saves the networks as a pr
 ## Rare situations (per hour of play), definitions in `situations.py` / `events.py`
 standing still (speed < 10 for 10+ steps), at the road edge (8+ steps), being passed (reward -1), crashes (speed falls 15+ in one
 step), brake held 3+ steps at speed 30+, steering held 3+ steps with no car ahead in the lane.
+
+## Result of the first Kaggle run (4.87 h, 79 episodes: 54 pure, 25 anchored; 18 min wall time)
+| target of the brief | result |
+|---|---|
+| every key 8-25% | pass: 8.1 / 16.9 / 8.2 / 8.1 / 9.1 / 8.2 / 8.3 / 16.3 / 16.4 % |
+| all five stages, no duplicates | pass (29/15/10/31/15 %) |
+| keys-matter >= 1.5 dB (3 seeds) | **not met: 0.74 +- 0.13 dB** (team minimum 0.5 is met; the two expert tracks have 1.16 and 1.23) |
+| rare situations per hour above both expert tracks | standing still 681, road edge 715, steering with no car 1129 beat the hybrid track; being passed 338, crashes 92, fast braking 168 do not (hybrid: 801, 232, 255) |
+| novelty | 1.5% of frames in situation boxes the expert barely visits (my own 10% threshold missed); the explorer fills 165 situation x key cells the hybrid data leaves under 10 samples |
+
+Trial on subsets (1 seed each): anchored episodes alone 1.11 dB, pure episodes alone 1.09 dB, all together 0.74 dB (3 seeds).
+Read this with care: one seed varies by about 0.1-0.3 dB, and TinyNet is a small fixed model.

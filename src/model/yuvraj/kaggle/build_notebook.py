@@ -49,6 +49,7 @@ REPO = os.path.join(WORK, "repo")
 if not os.path.isdir(REPO):
     sh(["git", "clone", "-q", "https://github.com/thezanyshowpian/neural-world-model", REPO])
     sh(["git", "-C", REPO, "checkout", "-q", COMMIT])
+sys.path.insert(0, REPO)                          # the notebook runs in /kaggle/working: make the repo's `src` importable
 import numpy as np, torch
 NGPU = torch.cuda.device_count()
 print("torch", torch.__version__, "| GPUs:", NGPU, [torch.cuda.get_device_name(i) for i in range(NGPU)], "| CPU cores:", os.cpu_count())

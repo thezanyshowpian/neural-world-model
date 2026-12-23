@@ -20,8 +20,8 @@ NOTEBOOK = HERE / "enduro_m2_sweep.ipynb"
 OUT = Path.home() / "Downloads" / "enduro_m2_sweep"
 SLUG = "enduro-m2-sweep"
 MODELS = "enduro-m2-sweep-models"
-VARIANTS = ("base_s0", "ctx8", "noise", "ctx8_noise", "base_s1", "explorer_s0")
-INPUTS = ["enduro-m1-yuvraj", "enduro-m1-explorer-yuvraj"]      # the two private datasets of the M1 runs
+VARIANTS = ("base_s0", "ctx8", "noise_mid", "ctx16", "noise_lo", "noise_hi", "base_s1")
+INPUTS = ["mdadnankhalid/enduro-m1-v1"]      # the team dataset m1-v1 (owner/name)
 DONE = ("COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED")
 
 
@@ -49,7 +49,7 @@ def push(api, user, test):
         (Path(tmp) / "kernel-metadata.json").write_text(json.dumps({
             "id": f"{user}/{slug}", "title": slug, "code_file": "nb.ipynb", "language": "python",
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [f"{user}/{d}" for d in INPUTS], "kernel_sources": [], "competition_sources": [],
+            "dataset_sources": list(INPUTS), "kernel_sources": [], "competition_sources": [],
             "model_sources": []}))
         r = api.kernels_push(tmp, 3600 if test else 42000, "NvidiaTeslaT4")     # NvidiaTeslaT4 = GPU T4 x2
     if r is None or r.error:
@@ -102,6 +102,9 @@ def save_models(api, user, folder):
     with tempfile.TemporaryDirectory() as tmp:
         for run in VARIANTS:
             shutil.copy(folder / "runs" / run / "ema.pt", Path(tmp) / f"{run}_ema.pt")
+            cfg = folder / "runs" / run / "config.json"          # size, context, noise, steps, data version: what each result is labelled with
+            if cfg.exists():
+                shutil.copy(cfg, Path(tmp) / f"{run}_config.json")
         (Path(tmp) / "dataset-metadata.json").write_text(json.dumps(
             {"id": f"{user}/{MODELS}", "title": MODELS, "licenses": [{"name": "unknown"}]}))
         r = api.dataset_create_new(tmp, public=False, convert_to_csv=False)

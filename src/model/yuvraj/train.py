@@ -44,6 +44,7 @@ def main(argv=None):
     ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--eval-every", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--data-version", default="own_v1", help="label written to config.json: which data and split this model was trained on")
     ap.add_argument("--ctx", type=int, default=4, help="number of past frames the model sees")
     ap.add_argument("--ctx-noise", type=float, default=0.0, help="max std of noise added to the past frames in training (0 = off)")
     ap.add_argument("--amp", action="store_true", help="fp16 autocast (CUDA only)")
@@ -77,6 +78,10 @@ def main(argv=None):
                  "step": step, "seconds": t_used, "size": a.size, "args": vars(a)}
         save(latest, state)
         save(os.path.join(a.out, "ema.pt"), {"ema": ema.state_dict(), "size": a.size, "step": step, "args": vars(a)})
+        cfg = {"model": "yuvraj-edm-unet", "checkpoint": "ema.pt", "size": a.size, "context_len": a.ctx, "ctx_noise": a.ctx_noise,
+               "train_steps": step, "batch": a.batch, "lr": a.lr, "ema_decay": a.ema, "seed": a.seed, "train_groups": a.groups or "all",
+               "data_version": a.data_version, "parameters": n_params, "default_denoise_steps": 3}
+        json.dump(cfg, open(os.path.join(a.out, "config.json"), "w"), indent=1)       # the label the team's scoring (M3) reads
 
     log = open(os.path.join(a.out, "log.jsonl"), "a")
     t0, run_loss, last_log = time.time(), [], time.time()

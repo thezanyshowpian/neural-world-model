@@ -2,21 +2,23 @@
 The notebook is self-contained: it embeds those files and writes them into a clone of the repo on Kaggle."""
 import json, pathlib
 root = pathlib.Path(__file__).parent
-files = {n: (root.parent / n).read_text() for n in ["diffusion.py", "windows.py", "train.py", "evaluate.py", "split_own_v1.json"]}
+files = {n: (root.parent / n).read_text() for n in ["diffusion.py", "windows.py", "train.py", "evaluate.py"]}
 cells = []
 def md(s): cells.append({"cell_type": "markdown", "metadata": {}, "source": s})
 def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n")})
 
-md("""# Enduro M2 sweep: six world-model variants against the same baseline (2 x T4)
-Settings before running: **Accelerator: GPU T4 x2**, **Internet: on**, **Inputs: the private datasets `enduro-m1-yuvraj` and `enduro-m1-explorer-yuvraj`**.
+md("""# Enduro M2 sweep: seven world-model variants against the same baseline, on the team data and split (2 x T4)
+Settings before running: **Accelerator: GPU T4 x2**, **Internet: on**, **Input: the team dataset `mdadnankhalid/enduro-m1-v1`**.
 
 1. **Test:** leave `SMOKE = True` and run all cells (a few minutes). It must end with `SMOKE TEST OK`.
-2. **Real run:** set `SMOKE = False`, then **Save Version > Save & Run All (Commit)**. It trains six models, evaluates them and stops by itself.
+2. **Real run:** set `SMOKE = False`, then **Save Version > Save & Run All (Commit)**. It trains seven models, evaluates them and stops by itself.
 3. Open the version's **Output**: `RUN_STATUS.txt`, then `report/compare.md`.
 
-**Variants** (all size `m`, same data split `split_own_v1.json`, same number of steps, same test episodes):
-`base_s0` and `base_s1` (hybrid data, two seeds: how much a single run moves by chance), `ctx8` (the model sees 8 past frames instead of 4),
-`noise` (random noise on the past frames in training), `ctx8_noise` (both), `explorer_s0` (hybrid + explorer data, same seed as `base_s0`).
+**Data:** the team's final dataset m1-v1 and its frozen split `data/splits/m1_final.json`: 535 training episodes (37.9 h, all four tracks), the
+29 validation episodes for the in-training check, and the 40 frozen test episodes for the final tests. Nothing is trained on a test episode.
+**Variants** (all size `m`, same data, same number of steps, same test episodes; see the brief of 2026-12-24):
+`base_s0` and `base_s1` (two seeds: how much a single run moves by chance), `noise_lo` / `noise_mid` / `noise_hi` (random noise of std 0.15 / 0.3 / 0.6 on the
+past frames in training, a different level for each sample), `ctx8` and `ctx16` (the model sees 8 or 16 past frames instead of 4).
 **Tests against the real game (3 Euler steps):** next-frame PSNR with real vs shuffled keys; 60-second rollouts (900 steps) with how long they stay
 close to the real game; a probe that holds each of the nine keys in the real game and in the model.""")
 code('''
@@ -28,18 +30,20 @@ SMOKE = os.environ.get("YV_SMOKE", "1" if SMOKE else "0") == "1"
 WORK = os.environ.get("YV_WORK", "/kaggle/working")
 INPUT = os.environ.get("YV_INPUT", "/kaggle/input")
 COMMIT = "c44592b"                              # team repo version this was tested against
+DATA_VERSION = "m1-v1, train split of m1_final.json"
 START = time.time()
 
-SIZE, BATCH, STEPS_MAX, STEPS_MIN = "m", 64, 20_000, 10_000
-TRAIN_HOURS = 8.5                               # training budget for all variants together; the whole run is planned to end before Kaggle's 12 h
+SIZE, BATCH, STEPS_MAX, STEPS_MIN = "m", 64, 20_000, 6_000
+TRAIN_HOURS = 8.0                               # training budget for all variants together; the whole run is planned to end before Kaggle's 12 h
 WORKERS = 2                                     # models trained at the same time (one per GPU; they share the GPU when there is only one)
-VARIANTS = {                                    # name -> (training groups, extra arguments), in the order they are started
-    "base_s0":     ("hybrid", ["--seed", "0"]),
-    "ctx8":        ("hybrid", ["--ctx", "8"]),
-    "noise":       ("hybrid", ["--ctx-noise", "0.3"]),
-    "ctx8_noise":  ("hybrid", ["--ctx", "8", "--ctx-noise", "0.3"]),
-    "base_s1":     ("hybrid", ["--seed", "1"]),
-    "explorer_s0": ("hybrid,explorer", ["--seed", "0"]),
+VARIANTS = {                                    # name -> extra arguments of train.py, in the order they are started
+    "base_s0":   ["--seed", "0"],
+    "ctx8":      ["--ctx", "8"],
+    "noise_mid": ["--ctx-noise", "0.3"],
+    "ctx16":     ["--ctx", "16"],
+    "noise_lo":  ["--ctx-noise", "0.15"],
+    "noise_hi":  ["--ctx-noise", "0.6"],
+    "base_s1":   ["--seed", "1"],
 }
 HORIZON, SAMPLER_STEPS, THRESH_DB = 900, 3, 22.0   # 900 steps = 60 s; "close to the real game" = 1-second-smoothed PSNR at least 22 dB
 if SMOKE:
@@ -73,10 +77,9 @@ for d in (os.path.dirname(PKG), PKG):
 for name, text in FILES.items():
     with open(os.path.join(PKG, name), "w") as f:
         f.write(text)
-SPLIT = json.loads(FILES["split_own_v1.json"])
-print("wrote", list(FILES), "to", PKG, "| split:", len(SPLIT["train"]), "train,", len(SPLIT["test"]), "test episodes")
+print("wrote", list(FILES), "to", PKG)
 ''')
-md("## 1. Data: pick the frozen split's episodes, write two memmap caches (train, test)")
+md("## 1. Data: the team split m1_final.json, three memmap caches (train, validation, test)")
 code('''
 LOGS, REPORT, OUT = (os.path.join(WORK, d) for d in ("logs", "report", "runs"))
 TMP = next((d for d in ("/kaggle/temp", "/tmp") if os.path.isdir(d) and os.access(d, os.W_OK)), WORK)
@@ -86,72 +89,57 @@ for d in (LOGS, REPORT, OUT, TMP):
     os.makedirs(d, exist_ok=True)
 free_gb = shutil.disk_usage(TMP).free / 1e9
 print(f"cache disk: {TMP}, {free_gb:.0f} GB free")
-
-def find_source(group, zip_name):
-    """-> ('zip', path) or ('dir', folder) holding the episodes of one dataset."""
-    z = glob.glob(INPUT + f"/**/{zip_name}", recursive=True)
-    if z:
-        return ("zip", z[0])
-    d = glob.glob(INPUT + f"/**/{'enduro-m1-yuvraj' if group == 'hybrid' else 'enduro-m1-explorer-yuvraj'}", recursive=True)
-    if d:
-        return ("dir", d[0])
-    raise SystemExit(f"dataset for '{group}' not found under {INPUT}: add it as an Input")
-
-SOURCES = {"hybrid": find_source("hybrid", "data_yuvraj.zip"), "explorer": find_source("explorer", "data_explorer_yuvraj.zip")}
-print(SOURCES)
-
-def materialize(names):
-    """names look like 'hybrid/yuvraj_explore_rl/x.npz' -> [(group, local path)], extracting from the zip when needed."""
-    out, zips = [], {}
-    for n in names:
-        group, rel = n.split("/", 1)
-        kind, src = SOURCES[group]
-        if kind == "dir":
-            out.append((group, os.path.join(src, rel))); continue
-        dest = os.path.join(TMP, "episodes", group, rel)
-        if not os.path.exists(dest):
-            z = zips.setdefault(group, zipfile.ZipFile(src))
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            with z.open(rel) as fi, open(dest, "wb") as fo:
-                shutil.copyfileobj(fi, fo)
-        out.append((group, dest))
-    return out
-
-def choose_train():
-    names = sorted(SPLIT["train"])
-    hyb, exp = [n for n in names if n.startswith("hybrid/")], [n for n in names if n.startswith("explorer/")]
-    if SMOKE:
-        return hyb[:12] + exp[:3], hyb[:12], exp[:3]
-    cap = int(0.8 * free_gb * 1e9 / 12288) - 200_000         # frames that fit on disk (the test cache needs room too)
-    est = len(hyb) * 4400 + len(exp) * 3330
-    if est > cap:                                            # not enough disk: use a random part of the hybrid episodes
-        keep = max(10, int((cap - len(exp) * 3330) / 4400))
-        random.Random(0).shuffle(hyb)
-        hyb = sorted(hyb[:keep])
-        print(f"WARNING: only {free_gb:.0f} GB free: training on {len(hyb)} hybrid episodes instead of all")
-    return hyb + exp, hyb, exp
-
-from src.model.yuvraj.windows import build_cache, Windows
-train_names, hyb_names, exp_names = choose_train()
-test_names = sorted(SPLIT["test"])[:3] if SMOKE else sorted(SPLIT["test"])
-t0 = time.time()
-TRAIN_CACHE, TEST_CACHE = os.path.join(TMP, "cache_train"), os.path.join(TMP, "cache_test")
-m = build_cache(materialize(train_names), TRAIN_CACHE, workers=4)
-mt = build_cache(materialize(test_names), TEST_CACHE, workers=4)
-print(f"train cache: {len(train_names)} episodes, {m['frames'] / 54000:.1f} h | test cache: {len(test_names)} episodes, "
-      f"{mt['frames'] / 54000:.1f} h | built in {time.time() - t0:.0f} s")
-for g in ("hybrid", "explorer"):
-    print(g, "training windows:", len(Windows(TRAIN_CACHE, [g])))
-''')
-md("## 2. Train the variants, two at a time (a model that crashes is restarted once and resumes from its checkpoint)")
-code('''
 ERRORS, NOTES = [], []
 def note(text):
     NOTES.append(text); print(text, flush=True)
 
-def train_cmd(run, groups, steps, hours, extra=()):
-    cmd = [sys.executable, "-u", "-m", "src.model.yuvraj.train", "--cache", TRAIN_CACHE, "--test-cache", TEST_CACHE,
-           "--out", os.path.join(OUT, run), "--groups", groups, "--size", SIZE, "--batch", BATCH, "--steps", steps,
+manifests = glob.glob(INPUT + "/**/m1_final.json", recursive=True)
+if not manifests:
+    raise SystemExit(f"m1_final.json not found under {INPUT}: add the dataset mdadnankhalid/enduro-m1-v1 as an Input")
+MANIFEST = json.load(open(manifests[0]))
+DATA_ROOT = os.path.dirname(os.path.dirname(manifests[0]))              # the data folder (paths in the manifest are relative to it)
+print("manifest", MANIFEST["version"], "| data root", DATA_ROOT, "| episodes per track and split:", MANIFEST["counts"])
+
+def episodes(*splits):
+    return [(e["track"], os.path.join(DATA_ROOT, e["path"]), e["n_steps"]) for e in MANIFEST["episodes"] if e["split"] in splits]
+
+def fit_to_disk(items):
+    """Too little disk for all training frames: drop a random part of the non-explorer episodes (the explorer tracks stay whole)."""
+    cap = int(0.75 * free_gb * 1e9 / 12288) - 400_000                    # frames that fit (validation and test caches need room too)
+    total = sum(n + 1 for _, _, n in items)
+    if total <= cap:
+        return items
+    other = sum(n + 1 for t, _, n in items if not t.startswith("explorer"))
+    keep_frac = max(0.1, (cap - (total - other)) / other)
+    rng = random.Random(0)
+    out = [it for it in items if it[0].startswith("explorer") or rng.random() < keep_frac]
+    note(f"WARNING: only {free_gb:.0f} GB free: training on {len(out)} of {len(items)} training episodes ({sum(n + 1 for _, _, n in out) / 54000:.1f} h)")
+    return out
+
+train_eps, val_eps, test_eps = episodes("train"), episodes("val", "explorer_val"), episodes("test")
+if SMOKE:                                                               # a few episodes of every track
+    pick = lambda eps, n: [e for t in sorted({x[0] for x in eps}) for e in [x for x in eps if x[0] == t][:n]]
+    train_eps, val_eps, test_eps = pick(train_eps, 3), pick(val_eps, 1), pick(test_eps, 1)
+else:
+    train_eps = fit_to_disk(train_eps)
+for name, eps in (("train", train_eps), ("val", val_eps), ("test", test_eps)):
+    missing = [pth for _, pth, _ in eps if not os.path.exists(pth)]
+    assert not missing, f"{len(missing)} {name} episodes missing, e.g. {missing[:2]}"
+assert not {pth for _, pth, _ in train_eps} & {pth for _, pth, _ in test_eps}, "a test episode is in the training set"
+
+from src.model.yuvraj.windows import build_cache, Windows
+t0 = time.time()
+TRAIN_CACHE, VAL_CACHE, TEST_CACHE = (os.path.join(TMP, "cache_" + n) for n in ("train", "val", "test"))
+for cache, eps in ((TRAIN_CACHE, train_eps), (VAL_CACHE, val_eps), (TEST_CACHE, test_eps)):
+    meta = build_cache([(t, pth) for t, pth, _ in eps], cache, workers=4)
+    print(os.path.basename(cache), f"{len(eps)} episodes, {meta['frames'] / 54000:.1f} h, tracks {meta['groups']}", flush=True)
+print(f"caches built in {time.time() - t0:.0f} s | training windows: {len(Windows(TRAIN_CACHE)):,}")
+''')
+md("## 2. Train the variants, two at a time (a model that crashes is restarted once and resumes from its checkpoint)")
+code('''
+def train_cmd(run, steps, hours, extra=()):
+    cmd = [sys.executable, "-u", "-m", "src.model.yuvraj.train", "--cache", TRAIN_CACHE, "--test-cache", VAL_CACHE,
+           "--out", os.path.join(OUT, run), "--data-version", DATA_VERSION, "--size", SIZE, "--batch", BATCH, "--steps", steps,
            "--hours", hours, "--amp", "--eval-every", max(500, steps // 8), "--save-every", 1000 if not SMOKE else 10, *extra]
     return [str(c) for c in cmd]
 
@@ -210,7 +198,7 @@ def speed_test():
     names = [f"speed_{i}" for i in range(WORKERS)]
     for n in names:
         shutil.rmtree(os.path.join(OUT, n), ignore_errors=True)
-    jobs = [(n, lambda slot, n=n: popen(train_cmd(n, "hybrid", 200, 1), slot, f"speed_{n}.log")) for n in names]
+    jobs = [(n, lambda slot, n=n: popen(train_cmd(n, 200, 1), slot, f"speed_{n}.log")) for n in names]
     run_pool(jobs, "speed", 0.5)
     speeds = []
     for n in names:
@@ -227,8 +215,8 @@ def train_all():
     STEPS = int(max(STEPS_MIN, min(STEPS_MAX, speed * 3600 * round_hours * 0.92)))
     note(f"speed with {WORKERS} models running: {speed:.2f} steps/s -> {STEPS} steps per variant "
          f"({len(VARIANTS)} variants in {rounds} rounds of {round_hours:.1f} h, batch {BATCH}, size {SIZE})")
-    jobs = [(name, lambda slot, name=name, g=g, extra=extra: popen(train_cmd(name, g, STEPS, round_hours * 1.25, extra), slot, f"train_{name}.log"))
-            for name, (g, extra) in VARIANTS.items()]
+    jobs = [(name, lambda slot, name=name, extra=extra: popen(train_cmd(name, STEPS, round_hours * 1.25, extra), slot, f"train_{name}.log"))
+            for name, extra in VARIANTS.items()]
     run_pool(jobs, "train", TRAIN_HOURS * 1.3 + 0.5, show_progress)
 
 def stage(name, fn):

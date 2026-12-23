@@ -56,6 +56,6 @@ def test_sweep_notebook_makes_the_repo_importable_and_names_the_same_variants_as
     code = _sweep_code()
     assert next(i for i, c in enumerate(code) if "sys.path.insert(0, REPO)" in c) < next(i for i, c in enumerate(code) if "from src." in c)
     import re
-    names = re.findall(r'^    "(\w+)":\s+\("', code[0], flags=re.M)
+    names = re.findall(r'^    "(\w+)":\s+\[', code[0], flags=re.M)
     runner = (ROOT / "run_sweep_on_kaggle.py").read_text()
     assert names and all(f'"{n}"' in runner for n in names) and len(names) == len(set(names))

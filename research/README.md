@@ -15,6 +15,7 @@ Everything we have found so far, newest work at the bottom of each list.
 - [briefs/2026-12-20-scripted-expert-final.md](briefs/2026-12-20-scripted-expert-final.md)
 - [briefs/2026-12-20-scripted-expert-iter2-mistakes.md](briefs/2026-12-20-scripted-expert-iter2-mistakes.md)
 - [briefs/2026-12-20-scripted-expert-mistakes.md](briefs/2026-12-20-scripted-expert-mistakes.md)
+- [briefs/2026-12-23-m3-label-check.md](briefs/2026-12-23-m3-label-check.md)
 - [dataset.md](dataset.md)
 - [game-choice.md](game-choice.md)
 - [game-finalists.md](game-finalists.md)

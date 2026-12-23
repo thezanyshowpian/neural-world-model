@@ -63,8 +63,15 @@ def cached_stats(data, out):
     json.dump(cache, open(cache_file, "w"))
     if not stats:
         raise RuntimeError(f"no valid episodes under {data}: {broken[:3]}")
-    loader.episode_meta = lambda p: {"policy": stats[p]["policy"], "hash": stats[p]["hash"],
-                                     "stages": set(stats[p]["meta_stages"])}
+    orig = getattr(loader.episode_meta, "_orig", loader.episode_meta)
+
+    def cached_meta(p):
+        if p not in stats:          # any other folder: fall back to the team's loader
+            return orig(p)
+        return {"policy": stats[p]["policy"], "hash": stats[p]["hash"], "stages": set(stats[p]["meta_stages"])}
+
+    cached_meta._orig = orig
+    loader.episode_meta = cached_meta
     return stats, broken
 
 

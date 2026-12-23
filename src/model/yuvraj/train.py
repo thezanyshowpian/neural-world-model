@@ -44,18 +44,20 @@ def main(argv=None):
     ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--eval-every", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--ctx", type=int, default=4, help="number of past frames the model sees")
+    ap.add_argument("--ctx-noise", type=float, default=0.0, help="max std of noise added to the past frames in training (0 = off)")
     ap.add_argument("--amp", action="store_true", help="fp16 autocast (CUDA only)")
     a = ap.parse_args(argv)
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     os.makedirs(a.out, exist_ok=True)
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
-    train = Windows(a.cache, [g for g in a.groups.split(",") if g] or None)
-    test = Windows(a.test_cache)
+    train = Windows(a.cache, [g for g in a.groups.split(",") if g] or None, a.ctx)
+    test = Windows(a.test_cache, context=a.ctx)
     print(f"device {device} | train windows {len(train):,} ({len(train) / 54000:.1f} h) groups {a.groups or 'all'} | "
           f"test windows {len(test):,}", flush=True)
 
-    model = dfn.EDM(a.size).to(device)
+    model = dfn.EDM(a.size, a.ctx, a.ctx_noise).to(device)
     ema = dfn.make_ema(model)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-2)
     scaler = torch.amp.GradScaler("cuda", enabled=a.amp and device == "cuda")
@@ -68,7 +70,7 @@ def main(argv=None):
         rng = np.random.default_rng([a.seed, step])
         print(f"resumed at step {step}", flush=True)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"model {a.size}: {n_params / 1e6:.2f} M parameters", flush=True)
+    print(f"model {a.size}: {n_params / 1e6:.2f} M parameters | {a.ctx} past frames | context noise {a.ctx_noise}", flush=True)
 
     def checkpoint():
         state = {"model": model.state_dict(), "ema": ema.state_dict(), "opt": opt.state_dict(), "scaler": scaler.state_dict(),

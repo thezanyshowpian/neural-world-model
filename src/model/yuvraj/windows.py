@@ -1,7 +1,7 @@
 """Training data without a DataLoader: every episode's frames go into ONE uint8 memmap (written once, shared by processes through
 the page cache), and a batch is a fancy-indexed gather. 1.4 M frames = 17 GB on disk, never all in process memory.
 
-A sample is a frame index t (inside one episode, t >= 3): past = frames t-3..t (oldest first), action = actions[t],
+A sample is a frame index t (inside one episode, t >= K-1, K = 4 unless asked): past = frames t-K+1..t (oldest first), action = actions[t],
 target = frames[t+1]. Windows never cross episodes."""
 from __future__ import annotations
 
@@ -52,11 +52,14 @@ def build_cache(items, out_dir: str, workers: int = 4) -> dict:
 
 
 class Windows:
-    def __init__(self, cache_dir: str, groups=None):
+    def __init__(self, cache_dir: str, groups=None, context: int = CONTEXT):
+        self.context = context
         self.meta = json.load(open(os.path.join(cache_dir, "meta.json")))
         self.frames = np.load(os.path.join(cache_dir, "frames.npy"), mmap_mode="r")
         self.actions = np.load(os.path.join(cache_dir, "actions.npy"))
-        sel = np.load(os.path.join(cache_dir, "valid.npy")).copy()
+        sel = np.zeros(len(self.actions), bool)           # t in [context-1, T-1] of every episode: K past frames and a target exist
+        for e in self.meta["episodes"]:
+            sel[e["offset"] + context - 1:e["offset"] + e["length"]] = True
         if groups:
             ids = [self.meta["groups"].index(g) for g in groups]
             sel &= np.isin(np.load(os.path.join(cache_dir, "group.npy")), ids)
@@ -66,7 +69,7 @@ class Windows:
         return len(self.index)
 
     def gather(self, idx):
-        past = self.frames[idx[:, None] + np.arange(-CONTEXT + 1, 1)[None]]          # (B,4,64,64,3)
+        past = self.frames[idx[:, None] + np.arange(-self.context + 1, 1)[None]]          # (B,K,64,64,3)
         return past, self.actions[idx].astype(np.int64), self.frames[idx + 1]
 
     def batch(self, rng, size: int, device):
@@ -86,5 +89,5 @@ def to_tensor_frames(a, device):
 
 def to_tensors(past, act, target, device):
     import torch
-    p = to_tensor_frames(past, device)                            # (B,4,3,H,W)
+    p = to_tensor_frames(past, device)                            # (B,K,3,H,W)
     return p.reshape(p.shape[0], -1, p.shape[-2], p.shape[-1]), torch.from_numpy(act).to(device), to_tensor_frames(target, device)

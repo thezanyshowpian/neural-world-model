@@ -76,6 +76,12 @@ RUNS_ROOT = os.path.join(WORK, "runs")
 shutil.copytree(os.path.dirname(kit_sums[0]), RUNS_ROOT, dirs_exist_ok=True)          # the kit is read-only on Kaggle: scores are written next to a copy
 print("data", DATA_ROOT, "| models", MODELS_DIR, "| runs root", RUNS_ROOT)
 
+# the `rules` stage reads m3/reader/m1_final.live.json, which the scoring kit does not contain: it is the team split manifest (paths relative to the data root)
+live = os.path.join(RUNS_ROOT, "m3", "reader", "m1_final.live.json")
+if not os.path.exists(live):
+    shutil.copy(manifest[0], live)
+    print("copied the split manifest to", live, "(missing from the scoring kit)")
+
 ENV = dict(os.environ, NWM_DATA_ROOT=DATA_ROOT, NWM_RUNS_ROOT=RUNS_ROOT, PYTHONPATH=REPO, PYTHONUNBUFFERED="1", OMP_NUM_THREADS="2")
 LOGS, REPORT = os.path.join(WORK, "logs"), os.path.join(WORK, "report")
 os.makedirs(LOGS, exist_ok=True); os.makedirs(REPORT, exist_ok=True)

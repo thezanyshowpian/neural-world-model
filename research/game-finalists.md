@@ -1,7 +1,7 @@
 # Game finalists: River Raid vs Enduro vs Atlantis (M0)
 
 Owner: team · 2026-12-18 · Status: policy columns filled from internal task (specs/policy-prototypes.md), verified by team.
-The user and CEO pick the game; this document does not.
+The user and team pick the game; this document does not.
 
 Sources: briefs/2026-12-18-novelty-{riverraid,enduro,atlantis}.md, briefs/2026-12-18-ale-checks.md,
 sample frames + scripts in internal notes/. ALE 0.12.1, v5 defaults (frameskip 4, sticky 0.25).

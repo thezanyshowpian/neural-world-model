@@ -59,3 +59,34 @@ def test_sweep_notebook_makes_the_repo_importable_and_names_the_same_variants_as
     names = re.findall(r'^    "(\w+)":\s+\[', code[0], flags=re.M)
     runner = (ROOT / "run_sweep_on_kaggle.py").read_text()
     assert names and all(f'"{n}"' in runner for n in names) and len(names) == len(set(names))
+
+
+def _m3_code():
+    nb = json.loads((ROOT / "enduro_m3_score.ipynb").read_text())
+    return ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+
+
+def test_committed_m3_notebook_is_current_compiles_and_defaults_to_smoke():
+    sys.path.insert(0, str(ROOT))
+    try:
+        import build_m3_notebook
+        assert (ROOT / "enduro_m3_score.ipynb").read_text() == build_m3_notebook.build()
+    finally:
+        sys.path.remove(str(ROOT))
+        sys.modules.pop("build_m3_notebook", None)
+    code = _m3_code()
+    for i, c in enumerate(code):
+        compile(c, f"m3cell{i}", "exec")
+    assert "SMOKE = True" in code[0]
+
+
+def test_m3_notebook_scores_the_sweep_models_and_uses_the_three_inputs():
+    import re
+    code = "\n".join(_m3_code())
+    models = re.search(r'MODELS = \[(.*?)\]\s+# priority', code).group(1)
+    names = re.findall(r'"(\w+)"', models)
+    runner = (ROOT / "run_m3_on_kaggle.py").read_text()
+    assert len(names) == 7 and all(f'"{n}"' in runner for n in names)
+    for ds in ("mdadnankhalid/enduro-m1-v1", "mdadnankhalid/enduro-m3-scoring-kit", "bhattyuvraj22/enduro-m2-sweep-models"):
+        assert ds in runner
+    assert "NWM_DATA_ROOT" in code and "NWM_RUNS_ROOT" in code and 'src.eval.score", "check"' in code

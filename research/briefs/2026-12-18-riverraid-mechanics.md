@@ -22,7 +22,7 @@ In ALE, fuel is RAM[55] (0x37, i.e. CPU 0xB7 minus 0x80), player x is RAM[51], a
 - TASVideos standalone bot (Lord_Tom): https://tasvideos.org/4648S
 - OCAtari paper (no-fuel and exploding-fuel variants): https://arxiv.org/pdf/2306.08649
 - Manual text on fuel and refuelling (search snippet only, not fetched): https://discmaster.textfiles.com/view/1886/1000gamemanuals.iso/Atari%202600/River%20Raid.txt
-- Local scratch: /Users/mdadnankhalid/Documents/Competitions/Winter Projects/neural-world-model/internal notes/ (probe_ram.py, probe_needle.py, ram_trace.npy)
+- Local scratch: internal notes/ (probe_ram.py, probe_needle.py, ram_trace.npy)
 
 ## Confidence
 Med-high for RAM[51]/RAM[55] and the needle (local tests plus two external sources). Not verified: fuel drain vs speed, refuel amount per depot, empty-needle column, bridge/level structure and repeat cycle, missile RAM bytes, and a published scripted baseline score.

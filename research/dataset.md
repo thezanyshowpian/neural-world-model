@@ -2,7 +2,7 @@
 
 Decisions D1-D6 of internal notes are binding (user, 2026-12-20).
 
-Owner: P1 (p1-data-lead). Consumers: all M1 teammates (record), P2 (loader), P4 (test split).
+Owner: P1 (team). Consumers: all M1 teammates (record), P2 (loader), P4 (test split).
 Code contract: `src/data/format.py` (constants, resize, writer, reader, validator). Everyone
 records through `src/data/record.py` and scores with `src/data/score.py`; nobody writes .npz by hand.
 

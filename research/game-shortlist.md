@@ -1,5 +1,5 @@
 # Game shortlist: Atari/ALE games with no published world model
-Date: 2026-12-18 · Author: p1-data-lead (+ research-scout pass) · Status: candidates only, CEO picks
+Date: 2026-12-18 · Author: team · Status: candidates only, team picks
 
 ## Exclusions applied
 - 26 Atari-100k games (all have pretrained, playable DIAMOND world models): https://github.com/eloialonso/diamond , https://arxiv.org/abs/2405.12399

@@ -1,4 +1,4 @@
-"""Optuna tuner for AdnanExpert (internal task; iteration 2: internal task; spec: internal notes,
+"""Optuna tuner for AdnanExpert (iteration 2: internal task; spec: internal notes,
 section USER DECISIONS 2, 3, 4, 6).
 
 One study per personality (TPE, multivariate, median pruner, sqlite, resumable). Studies are named by a --tag (default "iter2"):

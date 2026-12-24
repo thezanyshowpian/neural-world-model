@@ -30,7 +30,7 @@ Defaults the spec left open (all documented here):
 - Governor (D6): rolling window 3328 own actions, active after 300 steps; share < 6% biases among EQUIVALENT actions:
   FIRE vs NOOP in the speed band, 7/8 vs 2/3 when steering, 4 vs 5/6 when braking (only when the steer is optional),
   harmless "wander" steers in cruise, deliberate speed overshoot (brake cycles) when 4/5/6 are under-represented.
-ITERATION 2 (internal task; probe: internal notes). All thresholds are relative to G_eff:
+ITERATION 2 (probe: internal notes). All thresholds are relative to G_eff:
 - G_eff = max(G + W0, CONTACT + 2): real contact is |dx| < CONTACT = 18 px (blob x) and d < DC = 12 rows (not d-3).
 - Time to contact ttc = (d - DC) / closing, closing = max(observed mean decrease of the nearest threat's d over 3 steps,
   prior 0.185 v - 4.7, 1.0). Brake (v > 8) when ttc < 6 in ANY branch (emergency), in boxed/follow regardless of v (iter 1

@@ -1,4 +1,4 @@
-"""M1 frozen split / manifest builder (internal task; design: internal notes).
+"""M1 frozen split / manifest builder (design: internal notes).
 
 Writes a manifest (default <data-root>/splits/m1_final.json) that assigns every episode of every track to one split:
 train / val / test / explorer_val / unused. The .npz files are never copied or changed.

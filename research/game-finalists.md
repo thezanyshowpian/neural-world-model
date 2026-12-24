@@ -1,7 +1,7 @@
 # Game finalists: River Raid vs Enduro vs Atlantis (M0)
 
 Owner: team · 2026-12-18 · Status: policy columns filled from internal task (specs/policy-prototypes.md), verified by team.
-The user and CEO pick the game; this document does not.
+The user and team pick the game; this document does not.
 
 Sources: briefs/2026-12-18-novelty-{riverraid,enduro,atlantis}.md, briefs/2026-12-18-ale-checks.md,
 sample frames + scripts in internal notes/. ALE 0.12.1, v5 defaults (frameskip 4, sticky 0.25).
@@ -12,7 +12,7 @@ sample frames + scripts in internal notes/. ALE 0.12.1, v5 defaults (frameskip 4
 | Playable world model exists? | No. Only FAE (arXiv 2508.11836): a program-based, non-neural model, not playable | No. Only a 2021 student VAE project (github.com/bharad96/RL-World-Model), not playable | No |
 | In Atari-100k (DIAMOND/IRIS/STORM)? | No | No | No |
 | Appears in Atari-57-style tables (Dreamer etc.) | yes (per-game numbers not verified) | yes (DreamerV2 table; Optimistic WM arXiv 2602.10044 curves) | yes (DreamerV3, numbers not verified) |
-| Novelty verdict (Scout) | weak prior art, medium confidence | novel as playable, med-high (re-checked 2026-12-20: Claws 2612.13841 excludes Enduro) | novel, medium-high |
+| Novelty verdict  | weak prior art, medium confidence | novel as playable, med-high (re-checked 2026-12-20: Claws 2612.13841 excludes Enduro) | novel, medium-high |
 | Minimal actions | 18 | 9 | 4 |
 | Obs | 210x160x3 | 210x160x3 | 210x160x3 |
 | Raw flicker (heuristic) | 71.8% of frames | 38.3% | 70.4% |

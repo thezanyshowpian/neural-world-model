@@ -28,7 +28,7 @@ step is 4 frames, about 1/15 s, so 900 steps is about 60 s.
 - **The flicker figure comes from a pixel heuristic, not from sprite segmentation.** Max-pooling fixes most of it for both games. River Raid has more raw flicker, so it depends more on max-pooling.
 - **Enduro's timeline is fixed.** Stages follow the in-game clock and do not depend on the policy, so every episode passes through the same sequence. Seeds only change sticky actions, so episodes differ little.
 - **River Raid's map is identical in every episode.** Seeds do not change the river, so more episodes do not add new river layout unless the policy gets further. That makes depth past bridge 3 the main coverage limit.
-- **Both policies are quick heuristics.** A stronger policy (scripted or learned) would change the data for either game. A learned policy would need a Temporary Specialist approved by the CEO.
+- **Both policies are quick heuristics.** A stronger policy (scripted or learned) would change the data for either game. A learned policy would need a Temporary Specialist approved by the team.
 
 ## 3. Policy and data collection
 - **Enduro:** data collection is already easy. Every episode lasts 222 s and covers every day-1 stage. What is missing is day 2+ and longer sessions. Reaching them needs a policy that passes 200 cars on day 1. The current best nets about 20 per 2500 steps, so this is a big jump.

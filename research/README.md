@@ -21,5 +21,7 @@ Everything we have found so far, newest work at the bottom of each list.
 - [game-finalists.md](game-finalists.md)
 - [game-shortlist.md](game-shortlist.md)
 - [m1-scoreboard.md](m1-scoreboard.md)
+- [m3-results.md](m3-results.md)
+- [metrics.md](metrics.md)
 - [policy-prototypes.md](policy-prototypes.md)
 - [speed-benchmarks.md](speed-benchmarks.md)

@@ -95,7 +95,8 @@ def spec(m):
     return f"wm:src.model.yuvraj.world_model:WorldModel:{os.path.join(MODELS_DIR, m + '_ema.pt')}"
 
 def cmd_for(m, stages):
-    c = [sys.executable, "-u", "-m", "src.eval.score", "run", "--model", spec(m), "--name", m, "--n-denoise", N_DENOISE, "--stages", stages]
+    c = [sys.executable, "-u", "-m", "src.eval.score", "run", "--model", spec(m), "--name", m, "--n-denoise", N_DENOISE, "--stages", stages,
+         "--out", os.path.join(RUNS_ROOT, "m3", "score", m)]       # explicit: the default is relative to the repo clone, which is not kept
     return [str(x) for x in c + (["--start-stride", STRIDE] if STRIDE > 1 else [])]
 
 def launch(cmd, slot, log_name):

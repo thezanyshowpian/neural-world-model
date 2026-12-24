@@ -1,4 +1,4 @@
-"""Blend comparison with a FROZEN test list (internal task; gate of the M1 mix designer).
+"""Blend comparison with a FROZEN test list (gate of the M1 mix designer).
 
     python -m src.data.mix.compare --manifest data/splits/m1_final.json --data-root data \
         --blend D=v4+hybrid --blend B=v4+hybrid+explorer_yuvraj --k 24 --seeds 3 --steps 3000 --out DIR [--device cpu]

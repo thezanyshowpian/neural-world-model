@@ -11,7 +11,7 @@ step is 4 frames, about 1/15 s, so 900 steps is about 60 s.
 |---|---|---|
 | Playable world model already exists? | None found (re-checked 2026-12-20). Prior art: a 2021 student VAE (bharad96/RL-World-Model), not playable. Cloning Atari Worlds (arXiv 2612.13841) covers 26 games, not Enduro | None found. Prior art: FAE (arXiv 2508.11836), a program-extraction model, not neural and not playable |
 | In Atari-100k (DIAMOND/IRIS/STORM)? | No | No |
-| Scout's novelty confidence | medium-high | medium |
+| Team's novelty confidence | medium-high | medium |
 | Actions (minimal set) | 9 | 18 |
 | Flicker: raw → after 2-frame max-pool | 38% → 2.7% | 72% → 0.85% |
 | Best scripted policy: episode length | always 3328 steps (222 s). The day-1 clock runs out | v2: mean 922 steps (521-1273), 6 of 8 episodes ≥ 60 s |
@@ -28,7 +28,7 @@ step is 4 frames, about 1/15 s, so 900 steps is about 60 s.
 - **The flicker figure comes from a pixel heuristic, not from sprite segmentation.** Max-pooling fixes most of it for both games. River Raid has more raw flicker, so it depends more on max-pooling.
 - **Enduro's timeline is fixed.** Stages follow the in-game clock and do not depend on the policy, so every episode passes through the same sequence. Seeds only change sticky actions, so episodes differ little.
 - **River Raid's map is identical in every episode.** Seeds do not change the river, so more episodes do not add new river layout unless the policy gets further. That makes depth past bridge 3 the main coverage limit.
-- **Both policies are quick heuristics.** A stronger policy (scripted or learned) would change the data for either game. A learned policy would need a Temporary Specialist approved by the CEO.
+- **Both policies are quick heuristics.** A stronger policy (scripted or learned) would change the data for either game. A learned policy would need a Temporary Specialist approved by the team.
 
 ## 3. Policy and data collection
 - **Enduro:** data collection is already easy. Every episode lasts 222 s and covers every day-1 stage. What is missing is day 2+ and longer sessions. Reaching them needs a policy that passes 200 cars on day 1. The current best nets about 20 per 2500 steps, so this is a big jump.
@@ -74,7 +74,7 @@ Atlantis has 4 actions, a fixed screen and the longest-lived policy (about 117 s
 ## 10. If your team values X, choose Y
 - **The lowest data and policy risk, available now:** Enduro.
 - **The most visually dramatic scene changes, and a coherence test on palette and lighting:** Enduro.
-- **The higher novelty confidence among the scout verdicts:** Enduro (medium-high vs medium).
+- **The higher novelty confidence among the novelty checks:** Enduro (medium-high vs medium).
 - **Fewer actions and a simpler player:** Enduro (9 vs 18).
 - **Richer, game-like interaction (shooting, fuel, destruction) and a more "alive" demo:** River Raid.
 - **Testing hidden-state tracking (the fuel gauge) and a scrolling world:** River Raid.

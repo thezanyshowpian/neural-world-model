@@ -9,3 +9,6 @@ pygame==2.6.1
 optuna==4.5.0
 scikit-learn==1.10.0
 scipy==1.18.1
+# M3-2 picture distance (LPIPS, AlexNet); torchvision 0.29.2 resolves against torch 2.16.0 (checked with pip, `pip check` clean)
+torchvision==0.29.2
+lpips==0.1.4

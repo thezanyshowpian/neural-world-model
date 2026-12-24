@@ -1,0 +1,490 @@
+{
+ "version": "m3-starts-m3-v1-yuvraj_m2",
+ "seed_key": "m3-v1",
+ "ctx": 16,
+ "horizon": 900,
+ "n_per_stage": 6,
+ "manifest_version": "m1-v1",
+ "manifest_sha1": "596383ad5409d40052f11917ce743423d8795239",
+ "split": "test",
+ "n_candidate_episodes": 40,
+ "source_starts": "m3_starts.json",
+ "manifest_path_checked": "splits/m1_final.json",
+ "models": [
+  "A_hybrid",
+  "B_hybrid_explorer"
+ ],
+ "extra_exclude": [
+  "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000006-006.npz",
+  "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz"
+ ],
+ "reason": "starts whose episode is in any listed model's training list, or in extra_exclude (the two frozen-test episodes that leaked into Yuvraj's training list), are dropped so every model is scored on the same starts",
+ "n_starts": 29,
+ "n_test_episodes_kept": 38,
+ "report_starts": {
+  "n_in": 30,
+  "n_kept": 29,
+  "n_dropped": 1,
+  "per_stage": {
+   "0": {
+    "kept": 6,
+    "dropped": 0
+   },
+   "1": {
+    "kept": 6,
+    "dropped": 0
+   },
+   "2": {
+    "kept": 5,
+    "dropped": 1
+   },
+   "3": {
+    "kept": 6,
+    "dropped": 0
+   },
+   "4": {
+    "kept": 6,
+    "dropped": 0
+   }
+  },
+  "dropped_episodes": [
+   "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz"
+  ],
+  "dropped": [
+   {
+    "id": "s2_65f21955",
+    "path": "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz",
+    "stage": 2,
+    "reasons": [
+     "trained_on",
+     "extra_exclude"
+    ]
+   }
+  ]
+ },
+ "report_test_episodes": {
+  "n_in": 40,
+  "n_kept": 38,
+  "n_dropped": 2,
+  "dropped_episodes": [
+   "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz",
+   "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000006-006.npz"
+  ],
+  "reasons": {
+   "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000006-006.npz": [
+    "trained_on",
+    "extra_exclude"
+   ],
+   "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz": [
+    "trained_on",
+    "extra_exclude"
+   ]
+  }
+ },
+ "per_model_own_check": {
+  "A_hybrid": {
+   "groups": [
+    "hybrid"
+   ],
+   "n_train_episodes_mapped": 280,
+   "starts_own": {
+    "n_in": 30,
+    "n_kept": 30,
+    "n_dropped": 0,
+    "per_stage": {
+     "0": {
+      "kept": 6,
+      "dropped": 0
+     },
+     "1": {
+      "kept": 6,
+      "dropped": 0
+     },
+     "2": {
+      "kept": 6,
+      "dropped": 0
+     },
+     "3": {
+      "kept": 6,
+      "dropped": 0
+     },
+     "4": {
+      "kept": 6,
+      "dropped": 0
+     }
+    },
+    "dropped_episodes": [],
+    "dropped": []
+   },
+   "test_episodes_own": {
+    "n_in": 40,
+    "n_kept": 39,
+    "n_dropped": 1,
+    "dropped_episodes": [
+     "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000006-006.npz"
+    ],
+    "reasons": {
+     "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000006-006.npz": [
+      "trained_on"
+     ]
+    }
+   }
+  },
+  "B_hybrid_explorer": {
+   "groups": [
+    "hybrid",
+    "explorer"
+   ],
+   "n_train_episodes_mapped": 356,
+   "starts_own": {
+    "n_in": 30,
+    "n_kept": 29,
+    "n_dropped": 1,
+    "per_stage": {
+     "0": {
+      "kept": 6,
+      "dropped": 0
+     },
+     "1": {
+      "kept": 6,
+      "dropped": 0
+     },
+     "2": {
+      "kept": 5,
+      "dropped": 1
+     },
+     "3": {
+      "kept": 6,
+      "dropped": 0
+     },
+     "4": {
+      "kept": 6,
+      "dropped": 0
+     }
+    },
+    "dropped_episodes": [
+     "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz"
+    ],
+    "dropped": [
+     {
+      "id": "s2_65f21955",
+      "path": "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz",
+      "stage": 2,
+      "reasons": [
+       "trained_on"
+      ]
+     }
+    ]
+   },
+   "test_episodes_own": {
+    "n_in": 40,
+    "n_kept": 38,
+    "n_dropped": 2,
+    "dropped_episodes": [
+     "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz",
+     "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000006-006.npz"
+    ],
+    "reasons": {
+     "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000006-006.npz": [
+      "trained_on"
+     ],
+     "yuvraj_explorer_ref/yuvraj_pure_mixed/yuvraj_pure_mixed-s23000000-000.npz": [
+      "trained_on"
+     ]
+    }
+   }
+  }
+ },
+ "starts": [
+  {
+   "id": "s0_ae9dd1b1",
+   "stage": 0,
+   "stage_name": "day",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9057-012.npz",
+   "content_hash": "ae9dd1b1435da0e53b03517b3c638746ec31d047",
+   "t0": 694,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s0_270f4665",
+   "stage": 0,
+   "stage_name": "day",
+   "path": "yuvraj_ref/yuvraj_long_expert/yuvraj_long_expert-s4000040-040.npz",
+   "content_hash": "270f4665222e755aefbb68a102cd53f71e34dece",
+   "t0": 88,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s0_e07cb69a",
+   "stage": 0,
+   "stage_name": "day",
+   "path": "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000018-018.npz",
+   "content_hash": "e07cb69aa15233cc80207a4590fb166dcc7d363d",
+   "t0": 1350,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s0_9d43649a",
+   "stage": 0,
+   "stage_name": "day",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9031-001.npz",
+   "content_hash": "9d43649a6b431555cea0fc9458f3cec15f1281ac",
+   "t0": 342,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s0_d035ca1a",
+   "stage": 0,
+   "stage_name": "day",
+   "path": "yuvraj_ref/yuvraj_explore_rl/yuvraj_explore_rl-s1000031-031.npz",
+   "content_hash": "d035ca1ab90cb09b6fb9ba36871a4a8cf257d961",
+   "t0": 760,
+   "T": 6656,
+   "track": "hybrid"
+  },
+  {
+   "id": "s0_12cb9f77",
+   "stage": 0,
+   "stage_name": "day",
+   "path": "yuvraj_ref/yuvraj_explore_expert/yuvraj_explore_expert-s2000041-041.npz",
+   "content_hash": "12cb9f77ad2c9302f336aaaf2cdfe04ac0a867d5",
+   "t0": 440,
+   "T": 6656,
+   "track": "hybrid"
+  },
+  {
+   "id": "s1_bb65e6e3",
+   "stage": 1,
+   "stage_name": "snow",
+   "path": "yuvraj_ref/yuvraj_fill/yuvraj_fill-s8000002-002.npz",
+   "content_hash": "bb65e6e3d532e543c6f8e4bfa113e8e5599050e7",
+   "t0": 787,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s1_4a682300",
+   "stage": 1,
+   "stage_name": "snow",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9000-000.npz",
+   "content_hash": "4a682300459f9d90b6bb496c936bc5297aab6a91",
+   "t0": 1158,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s1_0650d7ca",
+   "stage": 1,
+   "stage_name": "snow",
+   "path": "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000008-008.npz",
+   "content_hash": "0650d7cad1074fb771b9ff8d574f3d2067e0a5a9",
+   "t0": 792,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s1_a42ef0d9",
+   "stage": 1,
+   "stage_name": "snow",
+   "path": "yuvraj_ref/yuvraj_explore_expert/yuvraj_explore_expert-s2000000-000.npz",
+   "content_hash": "a42ef0d91c6bb397d8c81bb32b90f739630290ac",
+   "t0": 891,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s1_e07cb69a",
+   "stage": 1,
+   "stage_name": "snow",
+   "path": "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000018-018.npz",
+   "content_hash": "e07cb69aa15233cc80207a4590fb166dcc7d363d",
+   "t0": 1277,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s1_ae9dd1b1",
+   "stage": 1,
+   "stage_name": "snow",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9057-012.npz",
+   "content_hash": "ae9dd1b1435da0e53b03517b3c638746ec31d047",
+   "t0": 1020,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s2_6aabf293",
+   "stage": 2,
+   "stage_name": "dusk",
+   "path": "yuvraj_ref/yuvraj_varied/yuvraj_varied-s5000003-003.npz",
+   "content_hash": "6aabf293baf6a21f1fff66d974b2f3aa6a2ac6cb",
+   "t0": 1614,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s2_4a682300",
+   "stage": 2,
+   "stage_name": "dusk",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9000-000.npz",
+   "content_hash": "4a682300459f9d90b6bb496c936bc5297aab6a91",
+   "t0": 1716,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s2_504dfef3",
+   "stage": 2,
+   "stage_name": "dusk",
+   "path": "yuvraj_ref/yuvraj_long_expert/yuvraj_long_expert-s4000037-037.npz",
+   "content_hash": "504dfef3e1c29abb01feb8f53e018164ccfb0eea",
+   "t0": 1661,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s2_3be99674",
+   "stage": 2,
+   "stage_name": "dusk",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9049-004.npz",
+   "content_hash": "3be9967403ed292b8e0635221d535ad11296b573",
+   "t0": 1723,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s2_bb65e6e3",
+   "stage": 2,
+   "stage_name": "dusk",
+   "path": "yuvraj_ref/yuvraj_fill/yuvraj_fill-s8000002-002.npz",
+   "content_hash": "bb65e6e3d532e543c6f8e4bfa113e8e5599050e7",
+   "t0": 1651,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s3_ac90ce9f",
+   "stage": 3,
+   "stage_name": "night",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9066-006.npz",
+   "content_hash": "ac90ce9f66c17c662c9fa7f3d480786772993545",
+   "t0": 2168,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s3_0650d7ca",
+   "stage": 3,
+   "stage_name": "night",
+   "path": "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000008-008.npz",
+   "content_hash": "0650d7cad1074fb771b9ff8d574f3d2067e0a5a9",
+   "t0": 1932,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s3_b22151dc",
+   "stage": 3,
+   "stage_name": "night",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9024-009.npz",
+   "content_hash": "b22151dca7502d188c617a35bd1dc7b5d32db5e3",
+   "t0": 2087,
+   "T": 3328,
+   "track": "v4"
+  },
+  {
+   "id": "s3_830d071d",
+   "stage": 3,
+   "stage_name": "night",
+   "path": "yuvraj_ref/yuvraj_explore_rl/yuvraj_explore_rl-s1000010-010.npz",
+   "content_hash": "830d071d88416059caad886f8b19f5684c30e05c",
+   "t0": 2152,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s3_e07cb69a",
+   "stage": 3,
+   "stage_name": "night",
+   "path": "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000018-018.npz",
+   "content_hash": "e07cb69aa15233cc80207a4590fb166dcc7d363d",
+   "t0": 2092,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s3_270f4665",
+   "stage": 3,
+   "stage_name": "night",
+   "path": "yuvraj_ref/yuvraj_long_expert/yuvraj_long_expert-s4000040-040.npz",
+   "content_hash": "270f4665222e755aefbb68a102cd53f71e34dece",
+   "t0": 1923,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s4_89b10e34",
+   "stage": 4,
+   "stage_name": "fog",
+   "path": "yuvraj_ref/yuvraj_long_rl/yuvraj_long_rl-s3000051-051.npz",
+   "content_hash": "89b10e34a0f9453c997c4cb94ab95f5a0171cba0",
+   "t0": 5634,
+   "T": 6656,
+   "track": "hybrid"
+  },
+  {
+   "id": "s4_fae83767",
+   "stage": 4,
+   "stage_name": "fog",
+   "path": "yuvraj_ref/yuvraj_explore_rl/yuvraj_explore_rl-s1000043-043.npz",
+   "content_hash": "fae8376741a0c5bd58c5c925a24d0489cd795b0c",
+   "t0": 2411,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s4_e9073a2e",
+   "stage": 4,
+   "stage_name": "fog",
+   "path": "yuvraj_ref/yuvraj_explore_rl/yuvraj_explore_rl-s1000019-019.npz",
+   "content_hash": "e9073a2e61ead33179381ca4b5b75175b0639781",
+   "t0": 2386,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s4_a42ef0d9",
+   "stage": 4,
+   "stage_name": "fog",
+   "path": "yuvraj_ref/yuvraj_explore_expert/yuvraj_explore_expert-s2000000-000.npz",
+   "content_hash": "a42ef0d91c6bb397d8c81bb32b90f739630290ac",
+   "t0": 2325,
+   "T": 3328,
+   "track": "hybrid"
+  },
+  {
+   "id": "s4_d035ca1a",
+   "stage": 4,
+   "stage_name": "fog",
+   "path": "yuvraj_ref/yuvraj_explore_rl/yuvraj_explore_rl-s1000031-031.npz",
+   "content_hash": "d035ca1ab90cb09b6fb9ba36871a4a8cf257d961",
+   "t0": 2529,
+   "T": 6656,
+   "track": "hybrid"
+  },
+  {
+   "id": "s4_4a682300",
+   "stage": 4,
+   "stage_name": "fog",
+   "path": "adnan/scripted_v4/adnan_expert/adnan_expert-s9000-000.npz",
+   "content_hash": "4a682300459f9d90b6bb496c936bc5297aab6a91",
+   "t0": 2363,
+   "T": 3328,
+   "track": "v4"
+  }
+ ]
+}

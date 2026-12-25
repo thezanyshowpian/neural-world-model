@@ -88,6 +88,22 @@ def sample(edm: EDM, ctx, action, steps: int = 3, generator=None):
     return x.clamp(-1, 1)
 
 
+@torch.no_grad()
+def rollout_context(edm: EDM, frames, actions, steps: int = 3):
+    """Own-rollout training context. frames (B, K+R, 3, H, W) real, oldest first; actions (B, R+1) = a[t-R .. t].
+    The model (normally the EMA copy) replays the last R steps itself from the K real frames before them, with the real keys, so the
+    context it hands back (B, 3K, H, W) ends in R frames the model generated, as it will see them at test time. The training target stays the
+    real next frame, so the network learns to pull its own drifted frames back to the real game. R = frames.shape[1] - K."""
+    k, r = edm.ctx_frames, frames.shape[1] - edm.ctx_frames
+    assert actions.shape[1] == r + 1, "actions must be a[t-R .. t]"
+    b, _, _, h, w = frames.shape
+    ctx = frames[:, :k].reshape(b, 3 * k, h, w)
+    for i in range(r):
+        gen = sample(edm, ctx, actions[:, i], steps)
+        ctx = torch.cat([ctx[:, 3:], gen], 1)
+    return ctx
+
+
 def ema_update(ema: nn.Module, model: nn.Module, decay: float):
     with torch.no_grad():
         for pe, pm in zip(ema.parameters(), model.parameters()):

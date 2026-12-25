@@ -90,3 +90,41 @@ def test_m3_notebook_scores_the_sweep_models_and_uses_the_three_inputs():
     for ds in ("mdadnankhalid/enduro-m1-v1", "mdadnankhalid/enduro-m3-scoring-kit", "bhattyuvraj22/enduro-m2-sweep-models"):
         assert ds in runner
     assert "NWM_DATA_ROOT" in code and "NWM_RUNS_ROOT" in code and 'src.eval.score", "check"' in code
+
+
+def _code_of(name):
+    nb = json.loads((ROOT / name).read_text())
+    return ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+
+
+def test_committed_rollout_notebooks_are_current_compile_and_default_to_smoke():
+    import importlib
+    sys.path.insert(0, str(ROOT))
+    try:
+        for module, nb in (("build_rollout_notebook", "enduro_m2_rollout.ipynb"), ("build_m3_rollout_notebook", "enduro_m3_rollout.ipynb")):
+            built = importlib.import_module(module)
+            assert (ROOT / nb).read_text() == built.build()
+            code = _code_of(nb)
+            for i, c in enumerate(code):
+                compile(c, f"{nb}{i}", "exec")
+            assert "SMOKE = True" in code[0]
+    finally:
+        sys.path.remove(str(ROOT))
+        for m in ("build_rollout_notebook", "build_m3_rollout_notebook", "build_sweep_notebook", "build_m3_notebook"):
+            sys.modules.pop(m, None)
+
+
+def test_rollout_notebooks_and_runners_agree_on_models_and_datasets():
+    import re
+    train = "\n".join(_code_of("enduro_m2_rollout.ipynb"))
+    names = re.findall(r'^    "(\w+)":\s+\[', train, flags=re.M)
+    assert names == ["noise_mid_s1", "noise_roll"] and "--rollout-frac" in train and "noise_hi" not in train
+    runner = (ROOT / "run_rollout_on_kaggle.py").read_text()
+    assert all(f'"{n}"' in runner for n in names) and "enduro-m2-rollout-models" in runner and "enduro_m2_rollout.ipynb" in runner
+    score = "\n".join(_code_of("enduro_m3_rollout.ipynb"))
+    models = re.search(r'MODELS = \[(.*?)\]\s+# priority', score).group(1)
+    assert sorted(re.findall(r'"(\w+)"', models)) == sorted(names)
+    m3_runner = (ROOT / "run_m3_rollout_on_kaggle.py").read_text()
+    for ds in ("mdadnankhalid/enduro-m1-v1", "mdadnankhalid/enduro-m3-scoring-kit", "bhattyuvraj22/enduro-m2-rollout-models"):
+        assert ds in m3_runner
+    assert "enduro_m3_rollout.ipynb" in m3_runner and "enduro-m2-sweep-models" not in score

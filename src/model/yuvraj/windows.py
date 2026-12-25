@@ -64,9 +64,27 @@ class Windows:
             ids = [self.meta["groups"].index(g) for g in groups]
             sel &= np.isin(np.load(os.path.join(cache_dir, "group.npy")), ids)
         self.index = np.nonzero(sel)[0]
+        start = np.zeros(len(self.actions), np.int64)             # frame position of the episode start, for "how far into its episode is t"
+        for e in self.meta["episodes"]:
+            start[e["offset"]:e["offset"] + e["length"] + 1] = e["offset"]
+        self.pos = self.index - start[self.index]                  # t - episode start (>= context - 1 for every window)
+        self._deep = {}
 
     def __len__(self):
         return len(self.index)
+
+    def batch_deep(self, rng, size: int, extra: int, device):
+        """Windows with `extra` more real frames in front, for own-rollout training (the model replays the last `extra` steps itself).
+        Returns frames (B, K+extra, 3, H, W) in [-1, 1] oldest first, actions (B, extra+1) = a[t-extra .. t], target frame t+1."""
+        import torch
+        if extra not in self._deep:
+            self._deep[extra] = self.index[self.pos >= self.context - 1 + extra]
+        pool = self._deep[extra]
+        assert len(pool) > 0, f"no window has {extra} extra frames in front"
+        idx = pool[rng.integers(len(pool), size=size)]
+        past = self.frames[idx[:, None] + np.arange(-self.context + 1 - extra, 1)[None]]       # (B, K+extra, 64, 64, 3)
+        acts = self.actions[idx[:, None] + np.arange(-extra, 1)[None]].astype(np.int64)         # (B, extra+1)
+        return to_tensor_frames(past, device), torch.from_numpy(acts).to(device), to_tensor_frames(self.frames[idx + 1], device)
 
     def gather(self, idx):
         past = self.frames[idx[:, None] + np.arange(-self.context + 1, 1)[None]]          # (B,K,64,64,3)

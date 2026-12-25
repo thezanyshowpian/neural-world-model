@@ -87,7 +87,7 @@ if SMOKE:                                                         # the own-roll
     edm = dfn.EDM("xs", 4, 0.3).eval()
     ctx = dfn.rollout_context(edm, fr, ac, steps=1)
     assert tuple(ctx.shape) == (8, 12, 64, 64) and not ctx.requires_grad and bool(torch.isfinite(ctx).all())
-    assert bool(torch.equal(ctx[:, :6], fr[:, 2:4].reshape(8, 6, 64, 64)))              # older real frames kept, newest generated
+    assert bool(torch.equal(ctx[:, :3], fr[:, 3].reshape(8, 3, 64, 64)))                # depth 3 of 4: only the oldest context frame is still real, three are generated
     cfg = json.load(open(os.path.join(OUT, "noise_roll", "config.json")))
     assert cfg["rollout_frac"] == 0.5 and cfg["rollout_start"] == ROLL_START and cfg["train_steps"] >= ROLL_START, cfg
     ctrl = json.load(open(os.path.join(OUT, "noise_mid_s1", "config.json")))

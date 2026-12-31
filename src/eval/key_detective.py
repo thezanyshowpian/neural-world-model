@@ -403,7 +403,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from src.eval import reader_calib as rc
     root = rc.runs_root()
-    live = os.path.join(root, "m3", "reader", "m1_final.live.json")
+    live = rc.live_manifest()
     ddir = getattr(a, "detective", None) or os.path.join(root, "m3", "detective")
     if a.cmd == "train":
         from src.eval.state_labels import data_root

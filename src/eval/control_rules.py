@@ -476,8 +476,8 @@ def run_rules(model, out_dir: str, manifest: str | None = None, starts_json: str
     try:
         if "locks" in do:
             if events is None:
-                from src.eval.reader_calib import runs_root
-                events = pick_crash_events(manifest or os.path.join(runs_root(), "m3", "reader", "m1_final.live.json"), n_events)
+                from src.eval.reader_calib import live_manifest
+                events = pick_crash_events(manifest or live_manifest(), n_events)
             t = time.time()
             R = _real_lock_arrays(events, readings_fn, model, seed, n_denoise, verbose)
             res["locks"] = analyze_locks(R, events)
@@ -543,8 +543,8 @@ def measure_real(out_dir: str, manifest: str | None = None, n_events: int = 30, 
                  control_raw: str | None = None, readings_fn=None, verbose: bool = True) -> dict:
     """The REAL numbers (no model): lock distributions (RAM and reader), road-edge ranges per stage, night/fog from a control raw if given.
     Writes real_rules.json / real_rules.md."""
-    from src.eval.reader_calib import runs_root
-    events = pick_crash_events(manifest or os.path.join(runs_root(), "m3", "reader", "m1_final.live.json"), n_events)
+    from src.eval.reader_calib import live_manifest
+    events = pick_crash_events(manifest or live_manifest(), n_events)
     t = time.time()
     R = _real_lock_arrays(events, readings_fn, None, verbose=verbose)
     Rp = _real_lock_arrays(events, readings_fn, None, verbose=verbose, prefix=True)

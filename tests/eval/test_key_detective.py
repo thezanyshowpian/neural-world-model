@@ -137,7 +137,8 @@ def test_old_config_without_n_frames_loads_as_two_frames(tmp_path):
 def test_trained_detective_ceiling_if_available():
     import os
     d = os.path.join(os.environ.get("NWM_RUNS_ROOT", "runs"), "m3", "detective")
-    man = os.path.join(os.environ.get("NWM_RUNS_ROOT", "runs"), "m3", "reader", "m1_final.live.json")
+    from src.eval.reader_calib import live_manifest
+    man = live_manifest()
     if not (os.path.exists(os.path.join(d, "model.pt")) and os.path.exists(man) and os.environ.get("NWM_DATA_ROOT")):
         pytest.skip("no detective or data")
     rep = kd.ceiling_report(kd.KeyDetective.load(d), man, every=60, max_episodes=4)

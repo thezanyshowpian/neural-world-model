@@ -34,6 +34,17 @@ def runs_root() -> str:
     return os.environ.get("NWM_RUNS_ROOT", "runs")
 
 
+def live_manifest() -> str:
+    """The split manifest the M3 stages read: runs/m3/reader/m1_final.live.json if present
+    (a local copy written during M3 development), else the shipped team split
+    <NWM_DATA_ROOT>/splits/m1_final.json. Both hold the same episodes and split labels."""
+    live = os.path.join(runs_root(), "m3", "reader", "m1_final.live.json")
+    if os.path.exists(live):
+        return live
+    from src.eval.state_labels import data_root
+    return os.path.join(data_root(), "splits", "m1_final.json")
+
+
 def calib_dir() -> str:
     return os.path.join(runs_root(), "m3", "reader", "calib")
 
